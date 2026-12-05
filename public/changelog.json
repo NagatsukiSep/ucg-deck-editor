@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026/12/06",
+    "message": {
+      "ja": "EXB01「夢のUNION」のカードを追加。新キャラクター12件の検索候補とデッキ分析グラフの表示名を日本語・英語・韓国語に対応。",
+      "en": "Added EXB01 “UNION of Dreams” cards, with Japanese, English, and Korean names for 12 new characters in the search filters and deck analysis chart.",
+      "ko": "EXB01 「꿈의 UNION」 카드를 추가했습니다. 검색 필터와 덱 분석 차트에서 신규 캐릭터 12종의 이름을 일본어, 영어, 한국어로 표시합니다."
+    }
+  },
+  {
     "date": "2026/10/31",
     "message": {
       "ja": "BP08・BP09・SD04のカードを追加し、ブーストカードと新しいキャラクターの検索に対応。",

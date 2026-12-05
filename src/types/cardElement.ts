@@ -38,11 +38,13 @@ export const ultraCharacter: OptionEntry[] = [
   { value: "マックス", labelKey: "character.ultra.max" },
   { value: "メビウス", labelKey: "character.ultra.mebius" },
   { value: "ロッソ", labelKey: "character.ultra.rosso" },
+  { value: "グリッドマン", labelKey: "character.ultra.gridman" },
 ];
 
 export const ultraMechaCharacter: OptionEntry[] = [
   { value: "アースガロン", labelKey: "character.mecha.earthGaron" },
   { value: "セブンガー", labelKey: "character.mecha.sevenger" },
+  { value: "アシストウェポン", labelKey: "character.mecha.assistWeapon" },
 ];
 
 export const kaijuCharacter: OptionEntry[] = [
@@ -128,6 +130,16 @@ export const kaijuCharacter: OptionEntry[] = [
   { value: "トリガーダーク", labelKey: "character.kaiju.triggerDark" },
   { value: "ベリアル", labelKey: "character.kaiju.belial" },
   { value: "メフィラス星人", labelKey: "character.kaiju.mephilas" },
+  { value: "アレクシス・ケリヴ", labelKey: "character.kaiju.alexisKerib" },
+  { value: "グリッドナイト", labelKey: "character.kaiju.gridknight" },
+  { value: "グールギラス", labelKey: "character.kaiju.ghoulghilas" },
+  { value: "ゴングリー", labelKey: "character.kaiju.gonglee" },
+  { value: "ゴーヤベック", labelKey: "character.kaiju.goyaveck" },
+  { value: "ゼッガー", labelKey: "character.kaiju.zegga" },
+  { value: "ヂリバー", labelKey: "character.kaiju.jiribar" },
+  { value: "デバダダン", labelKey: "character.kaiju.debadadan" },
+  { value: "ナナシ", labelKey: "character.kaiju.nanashi" },
+  { value: "バジャック", labelKey: "character.kaiju.bajack" },
 ];
 
 export const cardTypes: Array<{ value: string; labelKey: TranslationKey }> = [

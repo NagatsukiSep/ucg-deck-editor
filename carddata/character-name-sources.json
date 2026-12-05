@@ -1796,6 +1796,282 @@
         "tenant": "7",
         "status": "verified"
       }
+    },
+    {
+      "japanese": "グリッドマン",
+      "translation_key": "character.ultra.gridman",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "GRIDMAN",
+        "code": "EXB01-001",
+        "id": 4730,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4730",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "그리드맨",
+        "code": "EXB01-001",
+        "id": 17242,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17242",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "アシストウェポン",
+      "translation_key": "character.mecha.assistWeapon",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "ASSIST WEAPON",
+        "code": "EXB01-014",
+        "id": 4743,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4743",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "어시스트 웨폰",
+        "code": "EXB01-014",
+        "id": 17255,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17255",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "アレクシス・ケリヴ",
+      "translation_key": "character.kaiju.alexisKerib",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "ALEXIS KERIB",
+        "code": "EXB01-038",
+        "id": 4767,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4767",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "알렉시스 케리브",
+        "code": "EXB01-038",
+        "id": 17279,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17279",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "グリッドナイト",
+      "translation_key": "character.kaiju.gridknight",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "GRIDKNIGHT",
+        "code": "EXB01-026",
+        "id": 4755,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4755",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "그리드나이트",
+        "code": "EXB01-026",
+        "id": 17267,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17267",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "グールギラス",
+      "translation_key": "character.kaiju.ghoulghilas",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "GHOUL-GHILAS",
+        "code": "EXB01-050",
+        "id": 4779,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4779",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "굴기라스",
+        "code": "EXB01-050",
+        "id": 17291,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17291",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "ゴングリー",
+      "translation_key": "character.kaiju.gonglee",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "GONGLEE",
+        "code": "EXB01-058",
+        "id": 4787,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4787",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "곤구리",
+        "code": "EXB01-058",
+        "id": 17299,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17299",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "ゴーヤベック",
+      "translation_key": "character.kaiju.goyaveck",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "GO'YAVEC",
+        "code": "EXB01-060",
+        "id": 4789,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4789",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "고야벡",
+        "code": "EXB01-060",
+        "id": 17301,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17301",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "ゼッガー",
+      "translation_key": "character.kaiju.zegga",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "ZEGGA",
+        "code": "EXB01-072",
+        "id": 4801,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4801",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "젝카",
+        "code": "EXB01-072",
+        "id": 17313,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17313",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "ヂリバー",
+      "translation_key": "character.kaiju.jiribar",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "DIRIVER",
+        "code": "EXB01-064",
+        "id": 4793,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4793",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "지리바",
+        "code": "EXB01-064",
+        "id": 17305,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17305",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "デバダダン",
+      "translation_key": "character.kaiju.debadadan",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "DÉVADADAN",
+        "code": "EXB01-054",
+        "id": 4783,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4783",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "데바다단",
+        "code": "EXB01-054",
+        "id": 17295,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17295",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "ナナシ",
+      "translation_key": "character.kaiju.nanashi",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "ANONYMOUS",
+        "code": "EXB01-068",
+        "id": 4797,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4797",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "나나시",
+        "code": "EXB01-068",
+        "id": 17309,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17309",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
+    },
+    {
+      "japanese": "バジャック",
+      "translation_key": "character.kaiju.bajack",
+      "verified_on": "2026-12-06",
+      "en": {
+        "characterName": "BUJACK",
+        "code": "EXB01-066",
+        "id": 4795,
+        "endpoint": "https://app-admin-us.ultraman-cardgame.com/toc-api/v1/app/card/get?id=4795",
+        "locale": "en_US",
+        "tenant": "2",
+        "status": "verified"
+      },
+      "ko": {
+        "characterName": "바작",
+        "code": "EXB01-066",
+        "id": 17307,
+        "endpoint": "https://app-admin.ultraman-cardgame.com/toc-api/v1/app/card/get?id=17307",
+        "locale": "ko_KR",
+        "tenant": "7",
+        "status": "verified"
+      }
     }
   ]
 }

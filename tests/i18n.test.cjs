@@ -20,11 +20,12 @@ test('official deck API error keys have translations',()=>{
   for(const [key] of source.matchAll(/official\.error\.[A-Za-z]+/g)) assert(Object.hasOwn(dictionaries.ja,key),`Missing API error translation: ${key}`);
  }
 });
-test('kaiju translations match regional sources or explicitly documented overrides',()=>{
+test('character translations match regional sources or explicitly documented overrides',()=>{
  const source=JSON.parse(fs.readFileSync(path.join(__dirname,'../carddata/character-name-sources.json'),'utf8'));
  const options=fs.readFileSync(path.join(__dirname,'../src/types/cardElement.ts'),'utf8');
- const keys=[...options.matchAll(/labelKey: "(character\.kaiju\.[^"]+)"/g)].map(m=>m[1]);
- assert.equal(new Set(source.characters.map(c=>c.translation_key)).size,keys.length);
+ const keys=[...options.matchAll(/labelKey: "(character\.[^"]+)"/g)].map(m=>m[1]);
+ const sourcedKaijuKeys=source.characters.map(c=>c.translation_key).filter(key=>key.startsWith('character.kaiju.'));
+ assert.deepEqual([...new Set(sourcedKaijuKeys)].sort(),keys.filter(key=>key.startsWith('character.kaiju.')).sort());
  for(const character of source.characters){
   assert(keys.includes(character.translation_key));
   assert.equal(dictionaries.ja[character.translation_key],character.japanese);

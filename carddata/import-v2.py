@@ -16,9 +16,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--refresh-list', action='store_true')
+    parser.add_argument('--code-prefix', help='Import only card numbers beginning with this prefix')
     args = parser.parse_args()
+    if args.offline and args.refresh_list:
+        parser.error('--offline cannot be combined with --refresh-list')
     client = catalog.Client(ROOT / '.cache', offline=args.offline)
-    cards = client.listing()['cards']
+    cards = client.listing(refresh=args.refresh_list)['cards']
+    if args.code_prefix:
+        cards = [card for card in cards if card['code'].startswith(args.code_prefix)]
+        if not cards:
+            parser.error(f'No card numbers begin with {args.code_prefix!r}')
     rows = []
     for index, card in enumerate(cards, 1):
         detail = client.detail(card)
