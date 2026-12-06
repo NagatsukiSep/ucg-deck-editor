@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile, rename, stat } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const hosts = new Set(['api.ultraman-cardgame.com', 'img.ultraman-cardgame.com', 'tsuburaya-hk-prod.oss-accelerate.aliyuncs.com']);
+const hosts = new Set(['api.ultraman-cardgame.com', 'img.ultraman-cardgame.com', 'tsuburaya-hk-prod.oss-accelerate.aliyuncs.com', 'tsuburaya-us-prod.oss-accelerate.aliyuncs.com']);
 const directory = path.join(process.cwd(), '.next/cache/card-images');
 const ttl = 7 * 24 * 60 * 60 * 1000;
 const pending = new Map<string, Promise<Buffer>>();
@@ -34,9 +34,15 @@ async function cached(key: string, create: () => Promise<Buffer>): Promise<Buffe
   pending.set(key, operation);
   try { return await operation; } finally { pending.delete(key); }
 }
+export function isCardImageUrl(value: unknown): value is string {
+  if (typeof value !== 'string' || !URL.canParse(value)) return false;
+  const parsed = new URL(value);
+  return parsed.protocol === 'https:' && hosts.has(parsed.hostname)
+    && !parsed.port && !parsed.username && !parsed.password;
+}
+
 export function cardImage(url: string): Promise<Buffer> {
-  const parsed = new URL(url);
-  if (parsed.protocol !== 'https:' || !hosts.has(parsed.hostname) || parsed.port || parsed.username || parsed.password) throw new Error('Unsupported image URL');
+  if (!isCardImageUrl(url)) throw new Error('Unsupported image URL');
   return cached(`original:${url}`, async () => {
     const response = await axios.get(url, {responseType:'arraybuffer', timeout:15000, maxContentLength:12 * 1024 * 1024, maxRedirects:0});
     const data = Buffer.from(response.data);

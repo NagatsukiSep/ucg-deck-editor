@@ -1,18 +1,22 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import sharp from "sharp";
-import { cardImage } from "@/server/card-images";
+import { cardImage, isCardImageUrl } from "@/server/card-images";
 import path from "path";
 
 interface ImageInput {
-  imagePath: string; // URLまたはローカルパス
+  imagePath: string;
   count: number; // カードの枚数
   isScene: boolean; // シーンカードかどうか
 }
 
-interface GenerateCollageRequest extends NextApiRequest {
-  body: {
-    images: ImageInput[];
-  };
+const MAX_DECK_CARDS = 50;
+const IMAGE_BATCH_SIZE = 4;
+
+function isImageInput(value: unknown): value is ImageInput {
+  if (!value || typeof value !== "object") return false;
+  const { imagePath, count, isScene } = value as Partial<ImageInput>;
+  return isCardImageUrl(imagePath) && typeof isScene === "boolean"
+    && typeof count === "number" && Number.isInteger(count) && count >= 1 && count <= MAX_DECK_CARDS;
 }
 
 const BG_WIDTH = 1024;
@@ -52,16 +56,18 @@ function cardSize(cardCount: number): { width: number, height: number } {
 }
 
 export default async function handler(
-  req: GenerateCollageRequest,
+  req: NextApiRequest,
   res: NextApiResponse
 ) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { images } = req.body;
+  const images: unknown = req.body?.images;
 
-  if (!images || !Array.isArray(images) || images.length === 0) {
+  if (!Array.isArray(images) || images.length === 0 || images.length > MAX_DECK_CARDS
+      || !images.every(isImageInput)
+      || images.reduce((total, image) => total + image.count, 0) > MAX_DECK_CARDS) {
     return res.status(400).json({ error: "Invalid request data" });
   }
 
@@ -70,34 +76,25 @@ export default async function handler(
     const CARD_HEIGHT = 2 * Math.floor(cardSize(images.length).height / 2);
     const row = Math.ceil(images.length / cardsPerColumn(images.length));
 
-    // URLまたはローカルパスから画像を取得してリサイズ
-    const fetchImage = async (imagePath: string, isScene: boolean): Promise<Buffer> => {
-      if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
-        return sharp(await cardImage(imagePath))
-          .rotate(isScene ? 90 : 0) // シーンカードは90度回転
+    const COUNT_WIDTH = 32;
+    const cardWithText: Buffer[] = [];
+    for (let i = 0; i < images.length; i += IMAGE_BATCH_SIZE) {
+      const batch = images.slice(i, i + IMAGE_BATCH_SIZE);
+      const rendered = await Promise.all(batch.map(async ({ imagePath, count, isScene }) => {
+        const image = await sharp(await cardImage(imagePath), {limitInputPixels:25_000_000})
+          .rotate(isScene ? 90 : 0)
           .resize(CARD_WIDTH, CARD_HEIGHT)
           .toBuffer();
-      } else {
-        return sharp(imagePath).resize(CARD_WIDTH, CARD_HEIGHT).toBuffer();
-      }
-    };
-
-    const COUNT_WIDTH = 32;
-
-    // カード画像と枚数のテキストを重ねて作成
-    const cardWithText = await Promise.all(
-      images.map(async ({ imagePath, count, isScene }) => {
-        const cardImage = await fetchImage(imagePath, isScene);
-        const overlayImage = await sharp(path.join(process.cwd(), "public/count_image", `${count}.png`))
+        const overlay = await sharp(path.join(process.cwd(), "public/count_image", `${count}.png`))
           .resize(COUNT_WIDTH, COUNT_WIDTH)
-          .toBuffer()
-
-        // テキストを重ねたカード画像を作成
-        return sharp(cardImage)
-          .composite([{ input: overlayImage, top: CARD_HEIGHT - COUNT_WIDTH - 5, left: CARD_WIDTH - COUNT_WIDTH - 5 }])
           .toBuffer();
-      })
-    );
+
+        return sharp(image)
+          .composite([{ input: overlay, top: CARD_HEIGHT - COUNT_WIDTH - 5, left: CARD_WIDTH - COUNT_WIDTH - 5 }])
+          .toBuffer();
+      }));
+      cardWithText.push(...rendered);
+    }
 
     // 背景画像サイズを計算
     const rows = Math.ceil(images.length / row);
@@ -125,11 +122,7 @@ export default async function handler(
     res.setHeader("Content-Type", "image/png");
     res.send(collageBuffer);
   } catch (error) {
-    if (error instanceof Error) {
-      console.error("Error processing images:", error);
-    } else {
-      console.error("Error processing images:", error);
-    }
+    console.error("Error processing images:", error);
     res.status(500).json({ error: "Failed to generate collage" });
   }
 }

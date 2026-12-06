@@ -1,13 +1,14 @@
 "use client";
+import { DeckLanguageSelect } from "@/components/deck-language-select";
 import { OfficialDeckImport } from "@/components/official-deck-import";
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { ChevronLeft, ChevronRight, Images, Search } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ChevronDown, ChevronLeft, ChevronRight, Images, Lock, Search } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { get, post } from "@/utils/request";
-import { CardDetail, DeckAnalysis } from "@/types/deckCard";
+import { CardDetail, DeckAnalysis, DeckConversionIssue, DeckDraft, DeckEdition, deckEditions } from "@/types/deckCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useRouter } from "next/navigation";
 import { ImageWithSkeleton } from "@/components/image-with-skelton";
@@ -27,7 +28,7 @@ import { Input } from "@/components/ui/input";
 import { autoSortDeck, changeIndex, isEdge } from "@/utils/deckOrder";
 import { useI18n } from "@/i18n/I18nProvider";
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 
 type UltraHeroSearchQuery = {
   characterName: string;
@@ -40,35 +41,33 @@ type UltraHeroSearchQuery = {
 const perPage = 20;
 
 export default function Home() {
-  const { originalDeckCards, setOriginalDeckCards } = useAppContext();
+  const { draft, setDraft } = useAppContext();
+  const [edition, setEdition] = useState<DeckEdition>(draft?.edition ?? "ja");
+  const [setupOpen, setSetupOpen] = useState(false);
+  const [importingOfficial, setImportingOfficial] = useState(false);
+  const [editionHint, setEditionHint] = useState<"auto" | "open" | "dismissed">("auto");
   const [groupSameCards, setGroupSameCards] = useState(false);
   const [artModalCard, setArtModalCard] = useState<CardDetail | null>(null);
   const [artModalMode, setArtModalMode] = useState<"view" | "select">("view");
   const [artVariants, setArtVariants] = useState<CardDetail[]>([]);
   const [deckCards, setDeckCards] = useState<CardDetail[]>([]);
+  const [conversionIssues, setConversionIssues] = useState<DeckConversionIssue[]>([]);
+  const [conversionIssuesOpen, setConversionIssuesOpen] = useState(false);
+  const conversionIssuesButton = useRef<HTMLButtonElement>(null);
+  const unconvertedCount = conversionIssues.reduce((total, issue) => total + issue.count, 0);
   const [deckAnalysis, setDeckAnalysis] = useState<DeckAnalysis>({});
   const { t } = useI18n();
   const [characterOptions, setCharacterOptions] = useState<{feature_value: string; character_name: string}[]>([]);
   useEffect(() => {
     let active = true;
-    void get<{feature_value: string; character_name: string}>("/character_options?version=2").then(rows => { if (active) setCharacterOptions(rows); }).catch(() => { /* Existing choices remain available while offline. */ });
+    void get<{feature_value: string; character_name: string}>(`/character_options?version=2&edition=${edition}`).then(rows => { if (active) setCharacterOptions(rows); }).catch(() => { /* Existing choices remain available while offline. */ });
     return () => { active = false; };
-  }, []);
+  }, [edition]);
   const characterChoices = (feature: string, known: typeof ultraCharacter) => {
     const labels = new Map(known.map(c => [c.value, t(c.labelKey)]));
     const names = characterOptions.filter(c => c.feature_value === feature).map(c => c.character_name);
-    return (names.length ? names : known.map(c => c.value)).map(name => ({value: name, label: labels.get(name) || name}));
+    return (names.length || edition !== "ja" ? names : known.map(c => c.value)).map(name => ({value: name, label: edition === "ja" ? labels.get(name) || name : name}));
   };
-
-  useEffect(() => {
-    if (originalDeckCards.length > 0) {
-      setDeckCards(originalDeckCards);
-      setCardCount(originalDeckCards.reduce((sum,c) => sum + (c.count || 0), 0));
-      setOriginalDeckCards([]);
-      const analysis = analyzeDeck(originalDeckCards);
-      setDeckAnalysis(analysis);
-    }
-  }, [originalDeckCards, setOriginalDeckCards]);
 
   const updateCardCount = (card: CardDetail, delta: number) => {
     setDeckCards((prev) => {
@@ -97,13 +96,11 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const total = deckCards.reduce((sum, card) => sum + (card.count || 0), 0);
-    setCardCount(total);
     const analysis = analyzeDeck(deckCards);
     setDeckAnalysis(analysis);
   }, [deckCards]);
 
-  const [cardCount, setCardCount] = useState(0);
+  const cardCount = deckCards.reduce((sum, card) => sum + (card.count ?? 0), 0);
 
   const [selectedGenre, setSelectedGenre] = useState("ultra-hero");
   const [searchQuery, setSearchQuery] = useState<UltraHeroSearchQuery>({
@@ -137,13 +134,47 @@ export default function Home() {
   const searchAbort = useRef<AbortController | null>(null);
   const [activePane, setActivePane] = useState<"deck" | "search">("deck");
 
+  const changeEdition = useCallback((next: DeckEdition) => {
+    ++searchRequest.current;
+    searchAbort.current?.abort();
+    appliedQuery.current = null;
+    retrySearch.current = null;
+    setSearching(false);
+    setSearchError("");
+    setSaveError("");
+    setSearchedCards([]);
+    setSearchedCardsCount(0);
+    setSearchedCardsPage(0);
+    setCharacterOptions([]);
+    setArtModalCard(null);
+    setSearchQuery({characterName: "none", level: "none", type: "none", round: "none", keyword: ""});
+    setFiltersOpen(true);
+    setEditionHint("auto");
+    setEdition(next);
+  }, []);
+
+  const loadDraft = useCallback(({edition: next, cards, conversionIssues}: DeckDraft) => {
+    changeEdition(next);
+    setDeckCards(cards);
+    setSetupOpen(false);
+    setImportingOfficial(false);
+    setConversionIssues(conversionIssues ?? []);
+    setConversionIssuesOpen(!!conversionIssues?.length);
+  }, [changeEdition]);
+
+  useEffect(() => {
+    if (!draft) return;
+    loadDraft(draft);
+    setDraft(null);
+  }, [draft, loadDraft, setDraft]);
+
   const runSearch = async (page = 0, grouped = groupSameCards, snapshot?: string) => {
     const requestId = ++searchRequest.current;
     searchAbort.current?.abort();
     const controller = new AbortController();
     searchAbort.current = controller;
     setSearching(true); setSearchError("");
-    const query = snapshot || new URLSearchParams({version:"2", group:grouped ? "1":"0", feature_value:searchQueryMap[selectedGenre], character_name:searchQuery.characterName, level:searchQuery.level, type:searchQuery.type, round:searchQuery.round, keyword:searchQuery.keyword || ""}).toString();
+    const query = snapshot || new URLSearchParams({version:"2", edition, group:grouped ? "1":"0", feature_value:searchQueryMap[selectedGenre], character_name:searchQuery.characterName, level:searchQuery.level, type:searchQuery.type, round:searchQuery.round, keyword:searchQuery.keyword || ""}).toString();
     retrySearch.current = {query, page};
     try {
       const [cards, count] = await Promise.all([
@@ -171,7 +202,7 @@ export default function Home() {
     setArtModalCard(card); setArtModalMode(mode); setArtVariants(card.artworks || []);
     if (!card.artworks) {
       try {
-        const rows = await get<CardDetail>(`/search?version=2&keyword=${encodeURIComponent(card.code || card.detail_name)}&per_page=100`);
+        const rows = await get<CardDetail>(`/search?version=2&edition=${edition}&keyword=${encodeURIComponent(card.code || card.detail_name)}&per_page=100`);
         setArtVariants(rows.find(c => c.group_key === card.group_key)?.artworks || [card]);
       } catch { setArtVariants([card]); }
     }
@@ -202,6 +233,7 @@ export default function Home() {
     const data = {
       deck_cards: JSON.stringify(deckCards),
       card_data_version: 2,
+      edition,
     };
     if (savingRef.current) return;
     savingRef.current = true; setSaving(true); setSaveError("");
@@ -246,36 +278,114 @@ export default function Home() {
             </CardTitle>
           </CardHeader>
           <CardContent className="min-w-0 px-3 pb-3 pt-4 sm:px-6 md:pt-0">
-            <h2 className="text-xl font-bold">
-              {t("new.cardCount", { count: cardCount })}
-            </h2>
-            {deckCards.length === 0 && <details className="my-4 rounded border p-3"><summary className="cursor-pointer text-sm">{t("official.expand")}</summary><div className="mt-3"><OfficialDeckImport onImport={cards => setDeckCards(cards)} /></div></details>}
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+              <div className="min-w-0">
+                <h2 className="text-xl font-bold">
+                  {t("new.cardCount", { count: cardCount })}
+                </h2>
+                {unconvertedCount > 0 && (
+                  <Button
+                    ref={conversionIssuesButton}
+                    type="button"
+                    variant="link"
+                    className="h-auto min-h-8 whitespace-normal p-0 text-left text-sm underline"
+                    aria-haspopup="dialog"
+                    onClick={() => setConversionIssuesOpen(true)}
+                  >
+                    {t("official.issue.review", { count: unconvertedCount })}
+                  </Button>
+                )}
+              </div>
+              {deckCards.length > 0 ? (
+                <div className="group relative">
+                  <button
+                    type="button"
+                    id="deck-edition"
+                    aria-describedby="deck-edition-lock"
+                    className="inline-flex min-h-9 items-center gap-2 rounded-full border px-3 py-1.5 text-sm text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    onClick={() => setEditionHint(hint => hint === "open" ? "dismissed" : "open")}
+                    onBlur={() => setEditionHint("auto")}
+                    onKeyDown={event => {
+                      if (event.key === "Escape") {
+                        setEditionHint("dismissed");
+                      }
+                    }}
+                  >
+                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t("deck.edition")} · {deckEditions[edition]}</span>
+                  </button>
+                  <span
+                    id="deck-edition-lock"
+                    role="tooltip"
+                    className={`pointer-events-none absolute right-0 top-full z-30 mt-2 w-max max-w-64 rounded-md bg-popover p-2 text-sm text-popover-foreground shadow-md ring-1 ring-border ${editionHint === "open" ? "visible" : editionHint === "dismissed" ? "invisible" : "invisible group-hover:visible group-focus-within:visible"}`}
+                  >
+                    {t("deck.edition.locked")}
+                  </span>
+                </div>
+              ) : (
+                <Dialog open={setupOpen} onOpenChange={open => {
+                  setSetupOpen(open);
+                  if (!open) setImportingOfficial(false);
+                }}>
+                  <DialogTrigger asChild>
+                    <Button type="button" variant="outline" size="sm" disabled={saving} className="h-auto min-h-9 max-w-full flex-wrap justify-start gap-x-2 gap-y-1 whitespace-normal rounded-full px-3 py-2">
+                      <span>{t("deck.edition")} · {deckEditions[edition]}</span>
+                      <span className="border-s pl-2 text-muted-foreground">{t("new.setup.officialCode")}</span>
+                      <ChevronDown aria-hidden="true" />
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-h-[85dvh] w-[calc(100%_-_2rem)] gap-5 overflow-y-auto rounded-lg p-5 sm:p-6">
+                    <DialogHeader className="pr-5 text-left">
+                      <DialogTitle>{t("new.setup.title")}</DialogTitle>
+                      <DialogDescription>{t("new.setup.description")}</DialogDescription>
+                    </DialogHeader>
+                    <DeckLanguageSelect id="deck-edition-choice" value={edition} onChange={changeEdition} disabled={importingOfficial} />
+                    <section className="space-y-3 border-t pt-5">
+                      <h3 className="font-medium">{t("official.expand")}</h3>
+                      <OfficialDeckImport onImport={loadDraft} targetEdition={edition} onBusyChange={setImportingOfficial} />
+                    </section>
+                  </DialogContent>
+                </Dialog>
+              )}
+            </div>
             {deckCards.length > 0 && <DeckBarChart analysis={deckAnalysis} />}
             {saveError && <p role="alert" className="my-2 text-sm text-red-700">{saveError}</p>}
-            <Button
-              onClick={() => {
-                generateDeckCode();
-              }}
-              className="w-full"
-              type="submit"
-              disabled={saving}
-            >
-              {saving ? t("new.saving") : t("new.generateDeckCode")}
-            </Button>
-            <Button
-              onClick={() => {
-                const sortedDeck = autoSortDeck(deckCards, deckAnalysis);
-                setDeckCards(sortedDeck);
-              }}
-              className="w-full my-4"
-              type="button"
-              disabled={deckCards.length < 2}
-            >
-              {t("new.autoSort")}
-            </Button>
-            <div className="w-full my-4 h-[2px] bg-gray-300"></div>
+            <div className="grid gap-3">
+              <div className="space-y-2">
+                {cardCount !== 50 && (
+                  <p id="deck-save-count" className="text-sm text-muted-foreground">
+                    {cardCount < 50
+                      ? t("new.save.missingCards", { count: 50 - cardCount })
+                      : t("new.save.excessCards", { count: cardCount - 50 })}
+                  </p>
+                )}
+                <Button
+                  onClick={() => {
+                    generateDeckCode();
+                  }}
+                  className="w-full"
+                  type="submit"
+                  disabled={saving || cardCount !== 50}
+                  aria-describedby={cardCount !== 50 ? "deck-save-count" : undefined}
+                >
+                  {saving ? t("new.saving") : t("new.generateDeckCode")}
+                </Button>
+              </div>
+              <Button
+                onClick={() => {
+                  const sortedDeck = autoSortDeck(deckCards, deckAnalysis);
+                  setDeckCards(sortedDeck);
+                }}
+                className="w-full"
+                type="button"
+                disabled={deckCards.length < 2}
+              >
+                {t("new.autoSort")}
+              </Button>
+            </div>
+            <hr className="my-4 border-border" />
             {deckCards.length > 0 ? (
-              <div className="card-grid grid mt-4">
+              <div className="card-grid grid">
                 {deckCards.map((card) => (
                   <div key={card.id} className="min-w-0 w-full">
                     <div className="relative w-full aspect-[143/200]">
@@ -504,6 +614,37 @@ export default function Home() {
           </CardContent>
         </Card>
       </div>
+      <Dialog open={conversionIssuesOpen} onOpenChange={setConversionIssuesOpen}>
+        <DialogContent onCloseAutoFocus={event => {
+          if (!conversionIssuesButton.current) return;
+          event.preventDefault();
+          conversionIssuesButton.current.focus();
+        }}>
+          <DialogHeader>
+            <DialogTitle>{t("official.issue.title")}</DialogTitle>
+            <DialogDescription>{t("official.issue.description")}</DialogDescription>
+          </DialogHeader>
+          <ul className="max-h-[45dvh] space-y-2 overflow-y-auto text-sm">
+            {conversionIssues.map(issue => (
+              <li key={issue.code} className="rounded border p-2">
+                <p className="font-medium">{issue.name} ({issue.code}) × {issue.count}</p>
+                <p className="text-muted-foreground">
+                  {issue.edition !== edition && `${deckEditions[issue.edition]} · `}
+                  {t(({
+                    unavailable: "official.error.confirmedUnavailable",
+                    no_card: "official.error.noTargetCard",
+                    no_artwork: "official.error.noTargetArtwork",
+                    limit: "official.issue.limit",
+                  } as const)[issue.reason])}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <DialogFooter>
+            <Button type="button" onClick={() => setConversionIssuesOpen(false)}>{t("official.issue.close")}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <Dialog open={artModalCard !== null} onOpenChange={open => {if (!open) setArtModalCard(null);}}>
         <DialogContent className="max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-y-auto"><DialogHeader><DialogTitle>{artModalMode === "select" ? t("image.changeArt") : t("image.viewArts")}</DialogTitle><DialogDescription>{artModalCard?.detail_name}</DialogDescription></DialogHeader>
           <div className="card-grid">

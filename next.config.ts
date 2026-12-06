@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
       "api.ultraman-cardgame.com",
       "img.ultraman-cardgame.com",
       "tsuburaya-hk-prod.oss-accelerate.aliyuncs.com",
+      "tsuburaya-us-prod.oss-accelerate.aliyuncs.com",
       "ucg-deck-editor.innovatz.jp",
       "ud-builder.innovatz.jp",
     ],

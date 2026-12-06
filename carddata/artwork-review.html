@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カードの絵柄対応を確認</title>
+<style>
+:root {color-scheme: light; color: #182433; background: #f5f7fa; font: 16px/1.55 system-ui, sans-serif}
+* {box-sizing: border-box}
+main {max-width: 1200px; margin: auto; padding: 24px clamp(14px, 4vw, 40px) 64px}
+h1 {font-size: 1.65rem; margin: 0 0 8px}
+h2 {font-size: 1.18rem; margin: 0}
+h3 {font-size: .92rem; margin: 0 0 8px}
+p {margin: 6px 0}
+button, select {font: inherit; color: #244d74; background: white; border: 1px solid #b7c5d6; border-radius: 6px; padding: 4px 9px}
+button:enabled {cursor: pointer}
+button:disabled {opacity: .5}
+button[aria-pressed=true], #export {background: #244d74; color: white}
+label, summary {cursor: pointer}
+article {margin: 14px 0; padding: 16px; border: 1px solid #d7e0ea; border-radius: 10px; background: white}
+.toolbar {position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 10px 0; background: #f5f7fa; border-bottom: 1px solid #d7e0ea}
+.comparison {display: grid; grid-template-columns: minmax(100px, 160px) 1fr; gap: 14px; margin-top: 12px}
+.candidates {display: flex; flex-wrap: wrap; gap: 10px}
+figure {width: min(100%, 156px); margin: 0; padding: 5px; overflow-wrap: anywhere}
+figure:has([aria-pressed=true]) {outline: 2px solid #246c44; border-radius: 6px}
+img {display: block; width: min(100%, 143px); height: auto; aspect-ratio: 143/200; background: #eaf0f5; border-radius: 4px}
+figcaption, .note {font-size: .8rem}
+figcaption span, figcaption strong {display: block}
+figcaption p {white-space: pre-wrap}
+.actions {display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px}
+.warn {color: #8a302c}
+@media(max-width: 520px) {.comparison {grid-template-columns: 1fr} .toolbar {position: static}}
+</style>
+<main>
+  <h1>カードの絵柄対応を確認</h1>
+  <p>券面と効果を見比べて「同じ絵柄」「エイリアス」「対応なし」を選びます。エイリアスは、同じ内容のカードを別絵柄で使う場合に選びます。</p>
+  <p>選択はこのブラウザに保存されます。書き出したJSONには今回の選択が入り、取り込み時に登録済みの対応へ反映されます。</p>
+  <div class="toolbar">
+    <label>変換方向 <select id="direction"><option value="">すべて</option></select></label>
+    <label><input id="pending" type="checkbox">未選択のみ</label>
+    <span id="count" role="status"></span>
+    <button id="export" type="button" disabled>選択をJSONで書き出す</button>
+    <p id="storage-error" class="warn" hidden>ブラウザに保存できません。閉じる前にJSONを書き出してください。</p>
+  </div>
+  <p id="empty" hidden>表示するカードがありません。</p>
+  <div id="rows"></div>
+</main>
+<script type="application/json" id="card-data">%%REVIEW_DATA%%</script>
+<script>
+const {app, rows} = JSON.parse(document.getElementById('card-data').textContent);
+const editions = {ja:'日本語', en:'米国英語', ko:'韓国語'};
+const labels = {exact:'同じ絵柄', alias:'エイリアス', unavailable:'対応なし', metadata:'自動照合', review:'内容の差を要確認', pending:'未確認'};
+const conflicts = {feature:'種別', type:'タイプ', level:'レベル', singleVal:'シングルBP', doubleVal:'ダブルBP', tripleVal:'トリプルBP', quattroVal:'クアッドBP', extraVal:'追加BP'};
+const direction = document.getElementById('direction');
+const pending = document.getElementById('pending');
+const count = document.getElementById('count');
+const storageError = document.getElementById('storage-error');
+const exportButton = document.getElementById('export');
+const storageKey = 'ucg-private-artwork-review-v1';
+const rowKey = row => [row.source, row.card.id, row.target].join(':');
+const directionText = row => editions[row.source] + ' → ' + editions[row.target];
+const keyOfDecision = decision => [decision.source_edition, decision.source_artwork_id, decision.target_edition].join(':');
+const visibleRows = new Map(rows.map(row => [rowKey(row), row]));
+let choices = new Map();
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+  choices = new Map(saved.map(choice => [keyOfDecision(choice), choice]));
+} catch {
+  storageError.hidden = false;
+}
+for (const label of new Set(rows.map(directionText))) {
+  direction.add(new Option(label, label));
+}
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function choiceButton(row, status, id = null) {
+  const button = el('button', labels[status]);
+  button.type = 'button';
+  const choice = choices.get(rowKey(row));
+  button.setAttribute('aria-pressed', String(choice?.status === status && choice.target_artwork_id === id));
+  button.onclick = () => {
+    choices.set(rowKey(row), {
+      source_edition: row.source, source_artwork_id: row.card.id, source_card_code: row.card.code,
+      target_edition: row.target, target_artwork_id: id, status,
+    });
+    saveAndRefresh(rowKey(row));
+  };
+  return button;
+}
+
+function cardFigure(card) {
+  const figure = el('figure');
+  if (card.image?.startsWith('https://')) {
+    const link = el('a');
+    link.href = card.image;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const img = el('img');
+    img.src = app + '/api/card-image?' + new URLSearchParams({width:'360', src:card.image});
+    img.loading = 'lazy';
+    img.alt = card.name + 'の券面';
+    link.append(img);
+    figure.append(link);
+  }
+  const info = el('figcaption');
+  info.append(el('strong', card.name), el('span', '絵柄ID ' + card.id + (card.rarity ? ' · ' + card.rarity : '')),
+              el('span', '管理番号 ' + card.management), el('span', '絵師 ' + (card.artist || '記載なし')));
+  const bp = card.bp.filter(value => value != null && value !== '');
+  if (bp.length) info.append(el('span', 'BP ' + bp.join(' / ')));
+  if (card.subtitle || card.effect) {
+    const details = el('details');
+    details.append(el('summary', 'サブタイトル・効果文'), el('p', [card.subtitle, card.effect].filter(Boolean).join('\n')));
+    info.append(details);
+  }
+  figure.append(info);
+  return figure;
+}
+
+function renderRow(row) {
+  const article = el('article');
+  article.id = rowKey(row);
+  const choice = choices.get(rowKey(row));
+  const status = choice ? '選択中 · ' + labels[choice.status] + (choice.target_artwork_id ? ' · 絵柄ID ' + choice.target_artwork_id : '')
+                        : labels[row.status] + (row.current ? ' · 絵柄ID ' + row.current : '');
+  article.append(el('h2', row.card.code + ' · ' + directionText(row)), el('p', status));
+  const actions = el('div', '', 'actions');
+  actions.append(choiceButton(row, 'unavailable'));
+  if (choice) {
+    const undo = el('button', '選択を取り消す');
+    undo.type = 'button';
+    undo.onclick = () => { choices.delete(rowKey(row)); saveAndRefresh(rowKey(row)); };
+    actions.append(undo);
+  }
+  article.append(actions);
+  const comparison = el('div', '', 'comparison');
+  const source = el('div');
+  source.append(el('h3', '元の券面'), cardFigure(row.card));
+  const target = el('div');
+  target.append(el('h3', '変換先の候補'));
+  const list = el('div', '', 'candidates');
+  if (!row.candidates.length) list.append(el('p', '同じカード番号の候補がありません。'));
+  for (const card of row.candidates) {
+    const tile = cardFigure(card);
+    if (card.sameArtist || card.sameManagement) {
+      tile.append(el('p', [card.sameArtist && '絵師の記載が一致', card.sameManagement && '管理番号が一致'].filter(Boolean).join(' · '), 'note'));
+    }
+    if (card.conflict) tile.append(el('p', 'カード情報に差があります · ' + conflicts[card.conflict], 'note warn'));
+    const buttons = el('div', '', 'actions');
+    const alias = choiceButton(row, 'alias', card.id);
+    alias.disabled = !!card.conflict;
+    buttons.append(choiceButton(row, 'exact', card.id), alias);
+    tile.append(buttons);
+    list.append(tile);
+  }
+  target.append(list);
+  comparison.append(source, target);
+  article.append(comparison);
+  return article;
+}
+
+function refresh() {
+  const shown = rows.filter(row => (!direction.value || direction.value === directionText(row))
+    && (!pending.checked || !choices.has(rowKey(row))));
+  document.getElementById('rows').replaceChildren(...shown.map(renderRow));
+  document.getElementById('empty').hidden = shown.length > 0;
+  const selected = [...choices.keys()].filter(key => visibleRows.has(key)).length;
+  count.textContent = selected + ' / ' + rows.length + ' 件を選択';
+  exportButton.disabled = selected === 0;
+}
+
+function saveAndRefresh(key) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...choices.values()]));
+    storageError.hidden = true;
+  } catch {
+    storageError.hidden = false;
+  }
+  const row = visibleRows.get(key);
+  const old = document.getElementById(key);
+  if (pending.checked && choices.has(key)) {
+    refresh();
+    pending.focus();
+  } else if (old && row) {
+    const updated = renderRow(row);
+    old.replaceWith(updated);
+    updated.querySelector('[aria-pressed=true], button')?.focus({preventScroll:true});
+    count.textContent = [...choices.keys()].filter(id => visibleRows.has(id)).length + ' / ' + rows.length + ' 件を選択';
+    exportButton.disabled = ![...choices.keys()].some(id => visibleRows.has(id));
+  }
+}
+
+direction.onchange = pending.onchange = refresh;
+exportButton.onclick = () => {
+  const decisions = [...choices].filter(([key]) => visibleRows.has(key)).map(([, choice]) => choice);
+  const url = URL.createObjectURL(new Blob([JSON.stringify(decisions, null, 2) + '\n'], {type:'application/json'}));
+  const link = el('a');
+  link.href = url;
+  link.download = 'ucg-artwork-selections.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+refresh();
+</script>
+</html>

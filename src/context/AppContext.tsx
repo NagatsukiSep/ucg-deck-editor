@@ -1,12 +1,12 @@
 "use client";
 
-import { CardDetail } from "@/types/deckCard";
+import { DeckDraft } from "@/types/deckCard";
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
 // コンテキストの型定義
 type AppContextType = {
-  originalDeckCards: CardDetail[];
-  setOriginalDeckCards: (cards: CardDetail[]) => void;
+  draft: DeckDraft | null;
+  setDraft: (draft: DeckDraft | null) => void;
 };
 
 // 初期値を設定
@@ -23,10 +23,10 @@ export const useAppContext = (): AppContextType => {
 
 // プロバイダーコンポーネント
 export const AppProvider = ({ children }: { children: ReactNode }) => {
-  const [originalDeckCards, setOriginalDeckCards] = useState<CardDetail[]>([]);
+  const [draft, setDraft] = useState<DeckDraft | null>(null);
 
   return (
-    <AppContext.Provider value={{ originalDeckCards, setOriginalDeckCards }}>
+    <AppContext.Provider value={{ draft, setDraft }}>
       {children}
     </AppContext.Provider>
   );

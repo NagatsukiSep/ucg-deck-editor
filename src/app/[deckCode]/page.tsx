@@ -14,12 +14,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useAppContext } from "@/context/AppContext";
-import { CardDetail, DeckAnalysis } from "@/types/deckCard";
+import { CardDetail, DeckAnalysis, DeckDraft, DeckEdition, deckEditions } from "@/types/deckCard";
 import { analyzeDeck } from "@/utils/analyzeDeck";
 import { saveDeckCode } from "@/utils/myDecks";
 import { get } from "@/utils/request";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, use, useRef, useCallback } from "react";
+import { translations, TranslationKey } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 
 export default function Home(props: { params: Promise<{ deckCode: string }> }) {
@@ -27,6 +28,11 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
   const { deckCode } = params;
   const didRun = useRef(false);
   const [cardVersion, setCardVersion] = useState(1);
+  const [edition, setEdition] = useState<DeckEdition>("ja");
+  const [conversionOpen, setConversionOpen] = useState(false);
+  const [converting, setConverting] = useState(false);
+  const conversionRequest = useRef<AbortController | null>(null);
+  const [conversionError, setConversionError] = useState<TranslationKey>();
   const [loadError, setLoadError] = useState("");
   const [is404, setIs404] = useState(false);
   const [deckCards, setDeckCards] = useState<CardDetail[]>([]);
@@ -78,7 +84,7 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
     setLoadingDetails(true);
     setLoadError(""); setIs404(false);
     try {
-      const data = await get<{ deck_cards: string; card_data_version: number }>(
+      const data = await get<{ deck_cards: string; card_data_version: number; edition: DeckEdition }>(
         `/deck?deck_code=${deckCode}`
       );
       if (data.length === 0) {
@@ -87,7 +93,9 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
       }
 
       const version = data[0].card_data_version || 1;
+      const sourceEdition = data[0].edition ?? "ja";
       setCardVersion(version);
+      setEdition(sourceEdition);
       // deck_cards をパースして ID一覧と count マップ作成
       const parsed: { id: string; count: number }[] = JSON.parse(
         data[0].deck_cards
@@ -95,8 +103,9 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
       const idToCount = new Map(parsed.map((card) => [String(card.id), card.count]));
       const cardIds = [...idToCount.keys()];
       const cardDetails = await get<CardDetail>(
-        `/card_detail?ids=${cardIds.join(",")}&version=${version}`
+        `/card_detail?ids=${cardIds.join(",")}&version=${version}&edition=${sourceEdition}`
       );
+      if (version === 2 && cardDetails.length !== cardIds.length) throw new Error("Missing deck cards");
       const byId = new Map(cardDetails.map(c => [String(c.id), c]));
       const enrichedCards: CardDetail[] = cardIds.flatMap(id => byId.has(String(id)) ? [byId.get(String(id))!] : []).map((card) => ({
         ...card,
@@ -123,7 +132,54 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
     getDeckData();
   }, [getDeckData]);
 
-  const { setOriginalDeckCards } = useAppContext();
+  const { setDraft } = useAppContext();
+  const router = useRouter();
+
+  useEffect(() => () => conversionRequest.current?.abort(), []);
+
+  const setLanguageDialogOpen = (open: boolean) => {
+    setConversionOpen(open);
+    setConversionError(undefined);
+    if (!open) {
+      conversionRequest.current?.abort();
+      conversionRequest.current = null;
+      setConverting(false);
+    }
+  };
+
+  const convertDeck = async (target: DeckEdition) => {
+    if (conversionRequest.current) return;
+    const request = new AbortController();
+    conversionRequest.current = request;
+    setConverting(true);
+    setConversionError(undefined);
+    try {
+      const params = new URLSearchParams({code: deckCode, target, partial: "1"});
+      const response = await fetch(`/api/deck-conversion?${params}`, {
+        signal: AbortSignal.any([request.signal, AbortSignal.timeout(35000)]),
+      });
+      const result = await response.json();
+      if (conversionRequest.current !== request) return;
+      if (!response.ok) {
+        const key = result.errorKey;
+        setConversionError(typeof key === "string" && Object.prototype.hasOwnProperty.call(translations.ja, key)
+          ? key as TranslationKey : "official.error.generic");
+        return;
+      }
+      const converted: DeckDraft = {edition: result.edition, cards: result.cards, conversionIssues: result.issues};
+      setDraft(converted);
+      setConversionOpen(false);
+      router.push("/new");
+    } catch {
+      if (conversionRequest.current === request) setConversionError("official.error.generic");
+    } finally {
+      if (conversionRequest.current === request) {
+        conversionRequest.current = null;
+        setConverting(false);
+      }
+    }
+  };
+
   const handleSaveDeck = () => {
     if (!saveName.trim()) {
       alert(t("deck.saveNameRequired"));
@@ -171,6 +227,7 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
             </CardTitle>
           </CardHeader>
           <CardContent>
+            {cardVersion === 2 && <p className="mb-4 text-sm">{t("deck.edition")} · {deckEditions[edition]}</p>}
             {cardVersion === 1 && <p className="mb-4 text-sm">{t("deck.legacyNotice")}</p>}
             <div className="flex flex-col lg:flex-row lg:items-start gap-4">
               <div className="w-full lg:w-1/2">
@@ -222,13 +279,18 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
                   disabled={cardVersion !== 2}
                   onClick={() => {
                     if (cardVersion !== 2) return;
-                    setOriginalDeckCards(deckCards);
-                    redirect("/new");
+                    setDraft({edition, cards: deckCards});
+                    router.push("/new");
                   }}
                   className="w-full"
                 >
                   {t("deck.fromDeck")}
                 </Button>
+                {cardVersion === 2 && (
+                  <Button type="button" className="w-full" onClick={() => setLanguageDialogOpen(true)}>
+                    {t("official.convertEdition")}
+                  </Button>
+                )}
               </div>
             </div>
             {loadingDetails ? (
@@ -254,6 +316,24 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
           </CardContent>
         </Card>
       )}
+      <Dialog open={conversionOpen} onOpenChange={setLanguageDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("official.convertEdition")}</DialogTitle>
+            <DialogDescription>{t("official.chooseEdition")}</DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-2">
+            {(Object.keys(deckEditions) as DeckEdition[]).filter(target => target !== edition).map(target => (
+              <Button key={target} type="button" variant="outline" disabled={converting} onClick={() => void convertDeck(target)}>
+                {deckEditions[target]}
+              </Button>
+            ))}
+          </div>
+          {converting && <p role="status">{t("official.converting")}</p>}
+          {conversionError && <p role="alert" className="text-sm text-red-700">{t(conversionError)}</p>}
+        </DialogContent>
+      </Dialog>
+
       <Dialog open={isSaveDialogOpen} onOpenChange={setIsSaveDialogOpen}>
         <DialogContent>
           <DialogHeader>

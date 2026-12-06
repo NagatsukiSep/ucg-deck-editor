@@ -76,7 +76,7 @@ def load_existing(file):
 
 
 class Client:
-    def __init__(self, cache_dir, offline=False, timeout=30, interval=0.25):
+    def __init__(self, cache_dir, offline=False, timeout=30, interval=0.25, locale="ja_JP", tenant="1", base_url=BASE_URL):
         self.cache_dir = Path(cache_dir)
         self.offline = offline
         self.timeout = timeout
@@ -84,6 +84,9 @@ class Client:
         self.calls = {"query": 0, "get": 0}
         self.last_request = 0
         self.key = None
+        self.locale = locale
+        self.tenant = tenant
+        self.base_url = base_url
 
     def signing_key(self):
         if self.key is not None:
@@ -115,8 +118,8 @@ class Client:
         time.sleep(max(0, self.interval - (time.monotonic() - self.last_request)))
         timestamp = str(int(time.time() * 1000))
         nonce = str(secrets.randbelow(1000000))
-        headers = {"content-type": "application/json;Charset=UTF-8", "api-access-token": "", "l": "ja_JP", "tid": "1", "v": "1.1", "timestamp": timestamp, "nonce": nonce, "signature": signature(params, nonce, timestamp, key)}
-        url = BASE_URL + endpoint
+        headers = {"content-type": "application/json;Charset=UTF-8", "api-access-token": "", "l": self.locale, "tid": self.tenant, "v": "1.1", "timestamp": timestamp, "nonce": nonce, "signature": signature(params, nonce, timestamp, key)}
+        url = self.base_url + endpoint
         data = None
         if method == "POST":
             data = compact(params).encode("utf-8")
@@ -178,7 +181,7 @@ class Client:
 
 
 def validate_listing(cards, total):
-    if not isinstance(cards, list) or len(cards) != total:
+    if not isinstance(cards, list) or not cards or len(cards) != total:
         raise ValueError("Incomplete listing cache")
     ids = set()
     for card in cards:

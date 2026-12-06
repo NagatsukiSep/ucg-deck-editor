@@ -1,0 +1,3594 @@
+[
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-019",
+    "source_artwork_id": 307,
+    "target_edition": "ja",
+    "target_artwork_id": 3823,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-019",
+    "source_artwork_id": 892,
+    "target_edition": "ja",
+    "target_artwork_id": 1648,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-052",
+    "source_artwork_id": 893,
+    "target_edition": "ja",
+    "target_artwork_id": 1681,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-058",
+    "source_artwork_id": 894,
+    "target_edition": "ja",
+    "target_artwork_id": 1687,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-069",
+    "source_artwork_id": 3836,
+    "target_edition": "ja",
+    "target_artwork_id": 1697,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-083",
+    "source_artwork_id": 895,
+    "target_edition": "ja",
+    "target_artwork_id": 1711,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-094",
+    "source_artwork_id": 896,
+    "target_edition": "ja",
+    "target_artwork_id": 1722,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-055",
+    "source_artwork_id": 898,
+    "target_edition": "ja",
+    "target_artwork_id": 4392,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-075",
+    "source_artwork_id": 899,
+    "target_edition": "ja",
+    "target_artwork_id": 4412,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-077",
+    "source_artwork_id": 900,
+    "target_edition": "ja",
+    "target_artwork_id": 4414,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-079",
+    "source_artwork_id": 901,
+    "target_edition": "ja",
+    "target_artwork_id": 4416,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-045",
+    "source_artwork_id": 906,
+    "target_edition": "ja",
+    "target_artwork_id": 6877,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-082",
+    "source_artwork_id": 1194,
+    "target_edition": "ja",
+    "target_artwork_id": 6914,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "PR-164",
+    "source_artwork_id": 3995,
+    "target_edition": "ja",
+    "target_artwork_id": 8927,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP01-013",
+    "source_artwork_id": 1626,
+    "target_edition": "ja",
+    "target_artwork_id": 1766,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP02-094",
+    "source_artwork_id": 3846,
+    "target_edition": "ja",
+    "target_artwork_id": 3895,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP02-098",
+    "source_artwork_id": 8628,
+    "target_edition": "ja",
+    "target_artwork_id": 3892,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP03-031",
+    "source_artwork_id": 10467,
+    "target_edition": "ja",
+    "target_artwork_id": 6556,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP03-055",
+    "source_artwork_id": 3848,
+    "target_edition": "ja",
+    "target_artwork_id": 3893,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP03-072",
+    "source_artwork_id": 16565,
+    "target_edition": "ja",
+    "target_artwork_id": 4409,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP03-079",
+    "source_artwork_id": 3851,
+    "target_edition": "ja",
+    "target_artwork_id": 3894,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP04-011",
+    "source_artwork_id": 10468,
+    "target_edition": "ja",
+    "target_artwork_id": 10202,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP04-011",
+    "source_artwork_id": 10469,
+    "target_edition": "ja",
+    "target_artwork_id": 10203,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP04-011",
+    "source_artwork_id": 10470,
+    "target_edition": "ja",
+    "target_artwork_id": 10204,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-001",
+    "source_artwork_id": 289,
+    "target_edition": "ja",
+    "target_artwork_id": 13575,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-002",
+    "source_artwork_id": 290,
+    "target_edition": "ja",
+    "target_artwork_id": 1632,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-005",
+    "source_artwork_id": 293,
+    "target_edition": "ja",
+    "target_artwork_id": 1634,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-008",
+    "source_artwork_id": 296,
+    "target_edition": "ja",
+    "target_artwork_id": 1637,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-009",
+    "source_artwork_id": 297,
+    "target_edition": "ja",
+    "target_artwork_id": 1638,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-012",
+    "source_artwork_id": 300,
+    "target_edition": "ja",
+    "target_artwork_id": 1641,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-015",
+    "source_artwork_id": 303,
+    "target_edition": "ja",
+    "target_artwork_id": 13576,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-023",
+    "source_artwork_id": 311,
+    "target_edition": "ja",
+    "target_artwork_id": 1652,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-027",
+    "source_artwork_id": 315,
+    "target_edition": "ja",
+    "target_artwork_id": 13577,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-031",
+    "source_artwork_id": 319,
+    "target_edition": "ja",
+    "target_artwork_id": 13578,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-035",
+    "source_artwork_id": 323,
+    "target_edition": "ja",
+    "target_artwork_id": 1664,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-043",
+    "source_artwork_id": 331,
+    "target_edition": "ja",
+    "target_artwork_id": 13579,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-046",
+    "source_artwork_id": 334,
+    "target_edition": "ja",
+    "target_artwork_id": 13580,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-049",
+    "source_artwork_id": 337,
+    "target_edition": "ja",
+    "target_artwork_id": 1678,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-052",
+    "source_artwork_id": 340,
+    "target_edition": "ja",
+    "target_artwork_id": 3824,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-055",
+    "source_artwork_id": 343,
+    "target_edition": "ja",
+    "target_artwork_id": 1684,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-058",
+    "source_artwork_id": 346,
+    "target_edition": "ja",
+    "target_artwork_id": 3825,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-061",
+    "source_artwork_id": 349,
+    "target_edition": "ja",
+    "target_artwork_id": 13581,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-064",
+    "source_artwork_id": 352,
+    "target_edition": "ja",
+    "target_artwork_id": 1693,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-065",
+    "source_artwork_id": 353,
+    "target_edition": "ja",
+    "target_artwork_id": 1694,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-069",
+    "source_artwork_id": 357,
+    "target_edition": "ja",
+    "target_artwork_id": 3820,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-073",
+    "source_artwork_id": 361,
+    "target_edition": "ja",
+    "target_artwork_id": 13582,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-076",
+    "source_artwork_id": 364,
+    "target_edition": "ja",
+    "target_artwork_id": 1704,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-079",
+    "source_artwork_id": 367,
+    "target_edition": "ja",
+    "target_artwork_id": 1707,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-082",
+    "source_artwork_id": 370,
+    "target_edition": "ja",
+    "target_artwork_id": 13583,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-082",
+    "source_artwork_id": 1687,
+    "target_edition": "ja",
+    "target_artwork_id": 13583,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-083",
+    "source_artwork_id": 371,
+    "target_edition": "ja",
+    "target_artwork_id": 3826,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-083",
+    "source_artwork_id": 1688,
+    "target_edition": "ja",
+    "target_artwork_id": 3826,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-086",
+    "source_artwork_id": 374,
+    "target_edition": "ja",
+    "target_artwork_id": 13584,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-086",
+    "source_artwork_id": 1689,
+    "target_edition": "ja",
+    "target_artwork_id": 13584,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-089",
+    "source_artwork_id": 377,
+    "target_edition": "ja",
+    "target_artwork_id": 13585,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-090",
+    "source_artwork_id": 378,
+    "target_edition": "ja",
+    "target_artwork_id": 13586,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-091",
+    "source_artwork_id": 379,
+    "target_edition": "ja",
+    "target_artwork_id": 1719,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-094",
+    "source_artwork_id": 382,
+    "target_edition": "ja",
+    "target_artwork_id": 3895,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-098",
+    "source_artwork_id": 386,
+    "target_edition": "ja",
+    "target_artwork_id": 3892,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-001",
+    "source_artwork_id": 719,
+    "target_edition": "ja",
+    "target_artwork_id": 13587,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-004",
+    "source_artwork_id": 722,
+    "target_edition": "ja",
+    "target_artwork_id": 4341,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-007",
+    "source_artwork_id": 725,
+    "target_edition": "ja",
+    "target_artwork_id": 4344,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-010",
+    "source_artwork_id": 728,
+    "target_edition": "ja",
+    "target_artwork_id": 13588,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-016",
+    "source_artwork_id": 734,
+    "target_edition": "ja",
+    "target_artwork_id": 13589,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-019",
+    "source_artwork_id": 737,
+    "target_edition": "ja",
+    "target_artwork_id": 13590,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-022",
+    "source_artwork_id": 740,
+    "target_edition": "ja",
+    "target_artwork_id": 4359,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-025",
+    "source_artwork_id": 743,
+    "target_edition": "ja",
+    "target_artwork_id": 13591,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-029",
+    "source_artwork_id": 747,
+    "target_edition": "ja",
+    "target_artwork_id": 4366,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-031",
+    "source_artwork_id": 749,
+    "target_edition": "ja",
+    "target_artwork_id": 4368,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-032",
+    "source_artwork_id": 750,
+    "target_edition": "ja",
+    "target_artwork_id": 13592,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-035",
+    "source_artwork_id": 753,
+    "target_edition": "ja",
+    "target_artwork_id": 13593,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-038",
+    "source_artwork_id": 756,
+    "target_edition": "ja",
+    "target_artwork_id": 4375,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-039",
+    "source_artwork_id": 757,
+    "target_edition": "ja",
+    "target_artwork_id": 13594,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-042",
+    "source_artwork_id": 760,
+    "target_edition": "ja",
+    "target_artwork_id": 13595,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-046",
+    "source_artwork_id": 764,
+    "target_edition": "ja",
+    "target_artwork_id": 13596,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-049",
+    "source_artwork_id": 767,
+    "target_edition": "ja",
+    "target_artwork_id": 6326,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-051",
+    "source_artwork_id": 769,
+    "target_edition": "ja",
+    "target_artwork_id": 13597,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-055",
+    "source_artwork_id": 773,
+    "target_edition": "ja",
+    "target_artwork_id": 3893,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-059",
+    "source_artwork_id": 777,
+    "target_edition": "ja",
+    "target_artwork_id": 4396,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-063",
+    "source_artwork_id": 781,
+    "target_edition": "ja",
+    "target_artwork_id": 13598,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-066",
+    "source_artwork_id": 784,
+    "target_edition": "ja",
+    "target_artwork_id": 13599,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-069",
+    "source_artwork_id": 787,
+    "target_edition": "ja",
+    "target_artwork_id": 4406,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-073",
+    "source_artwork_id": 791,
+    "target_edition": "ja",
+    "target_artwork_id": 13600,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-075",
+    "source_artwork_id": 793,
+    "target_edition": "ja",
+    "target_artwork_id": 3829,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-077",
+    "source_artwork_id": 795,
+    "target_edition": "ja",
+    "target_artwork_id": 3830,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-079",
+    "source_artwork_id": 797,
+    "target_edition": "ja",
+    "target_artwork_id": 3894,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-081",
+    "source_artwork_id": 799,
+    "target_edition": "ja",
+    "target_artwork_id": 13601,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-085",
+    "source_artwork_id": 803,
+    "target_edition": "ja",
+    "target_artwork_id": 4422,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-087",
+    "source_artwork_id": 805,
+    "target_edition": "ja",
+    "target_artwork_id": 13602,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-091",
+    "source_artwork_id": 809,
+    "target_edition": "ja",
+    "target_artwork_id": 13603,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-097",
+    "source_artwork_id": 815,
+    "target_edition": "ja",
+    "target_artwork_id": 4434,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-001",
+    "source_artwork_id": 1010,
+    "target_edition": "ja",
+    "target_artwork_id": 13605,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-002",
+    "source_artwork_id": 1011,
+    "target_edition": "ja",
+    "target_artwork_id": 6834,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-005",
+    "source_artwork_id": 1014,
+    "target_edition": "ja",
+    "target_artwork_id": 6837,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-008",
+    "source_artwork_id": 1017,
+    "target_edition": "ja",
+    "target_artwork_id": 6840,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-011",
+    "source_artwork_id": 1020,
+    "target_edition": "ja",
+    "target_artwork_id": 13606,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-014",
+    "source_artwork_id": 1023,
+    "target_edition": "ja",
+    "target_artwork_id": 6846,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-017",
+    "source_artwork_id": 1026,
+    "target_edition": "ja",
+    "target_artwork_id": 13607,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-020",
+    "source_artwork_id": 1029,
+    "target_edition": "ja",
+    "target_artwork_id": 13608,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-023",
+    "source_artwork_id": 1032,
+    "target_edition": "ja",
+    "target_artwork_id": 6855,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-026",
+    "source_artwork_id": 1035,
+    "target_edition": "ja",
+    "target_artwork_id": 6858,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-027",
+    "source_artwork_id": 1036,
+    "target_edition": "ja",
+    "target_artwork_id": 6859,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-030",
+    "source_artwork_id": 1039,
+    "target_edition": "ja",
+    "target_artwork_id": 6862,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-033",
+    "source_artwork_id": 1042,
+    "target_edition": "ja",
+    "target_artwork_id": 6865,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-034",
+    "source_artwork_id": 1043,
+    "target_edition": "ja",
+    "target_artwork_id": 13609,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-037",
+    "source_artwork_id": 1046,
+    "target_edition": "ja",
+    "target_artwork_id": 13610,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-045",
+    "source_artwork_id": 1054,
+    "target_edition": "ja",
+    "target_artwork_id": 6579,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-048",
+    "source_artwork_id": 1057,
+    "target_edition": "ja",
+    "target_artwork_id": 6880,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-056",
+    "source_artwork_id": 1065,
+    "target_edition": "ja",
+    "target_artwork_id": 13611,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-057",
+    "source_artwork_id": 1066,
+    "target_edition": "ja",
+    "target_artwork_id": 6889,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-060",
+    "source_artwork_id": 1069,
+    "target_edition": "ja",
+    "target_artwork_id": 6892,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-063",
+    "source_artwork_id": 1072,
+    "target_edition": "ja",
+    "target_artwork_id": 13612,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-066",
+    "source_artwork_id": 1075,
+    "target_edition": "ja",
+    "target_artwork_id": 13613,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-069",
+    "source_artwork_id": 1078,
+    "target_edition": "ja",
+    "target_artwork_id": 6901,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-072",
+    "source_artwork_id": 1081,
+    "target_edition": "ja",
+    "target_artwork_id": 6904,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-073",
+    "source_artwork_id": 1082,
+    "target_edition": "ja",
+    "target_artwork_id": 6905,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-076",
+    "source_artwork_id": 1085,
+    "target_edition": "ja",
+    "target_artwork_id": 6908,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-082",
+    "source_artwork_id": 1091,
+    "target_edition": "ja",
+    "target_artwork_id": 8575,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-084",
+    "source_artwork_id": 1093,
+    "target_edition": "ja",
+    "target_artwork_id": 13614,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-088",
+    "source_artwork_id": 1097,
+    "target_edition": "ja",
+    "target_artwork_id": 6920,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-091",
+    "source_artwork_id": 1100,
+    "target_edition": "ja",
+    "target_artwork_id": 6923,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-093",
+    "source_artwork_id": 1102,
+    "target_edition": "ja",
+    "target_artwork_id": 13615,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-094",
+    "source_artwork_id": 1103,
+    "target_edition": "ja",
+    "target_artwork_id": 13616,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP04-100",
+    "source_artwork_id": 1109,
+    "target_edition": "ja",
+    "target_artwork_id": 13617,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP09-074",
+    "source_artwork_id": 4361,
+    "target_edition": "ja",
+    "target_artwork_id": 15219,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP09-104",
+    "source_artwork_id": 4865,
+    "target_edition": "ja",
+    "target_artwork_id": 17689,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "EXD02-001",
+    "source_artwork_id": 4826,
+    "target_edition": "ja",
+    "target_artwork_id": 17530,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "EXD02-002",
+    "source_artwork_id": 4827,
+    "target_edition": "ja",
+    "target_artwork_id": 17531,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "EXD02-003",
+    "source_artwork_id": 4828,
+    "target_edition": "ja",
+    "target_artwork_id": 17532,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "EXD02-004",
+    "source_artwork_id": 4829,
+    "target_edition": "ja",
+    "target_artwork_id": 17533,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "EXD02-005",
+    "source_artwork_id": 4830,
+    "target_edition": "ja",
+    "target_artwork_id": 17534,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "EXD02-006",
+    "source_artwork_id": 4831,
+    "target_edition": "ja",
+    "target_artwork_id": 17535,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "EXD02-007",
+    "source_artwork_id": 4832,
+    "target_edition": "ja",
+    "target_artwork_id": 17536,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "EXD02-008",
+    "source_artwork_id": 4833,
+    "target_edition": "ja",
+    "target_artwork_id": 17537,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "EXD02-009",
+    "source_artwork_id": 4834,
+    "target_edition": "ja",
+    "target_artwork_id": 17538,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP02-069",
+    "source_artwork_id": 881,
+    "target_edition": "ja",
+    "target_artwork_id": 3820,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-013",
+    "source_artwork_id": 731,
+    "target_edition": "ja",
+    "target_artwork_id": 4350,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "BP03-049",
+    "source_artwork_id": 864,
+    "target_edition": "ja",
+    "target_artwork_id": 4386,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "SD03-006",
+    "source_artwork_id": 1158,
+    "target_edition": "ja",
+    "target_artwork_id": 6656,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "SD03-013",
+    "source_artwork_id": 1165,
+    "target_edition": "ja",
+    "target_artwork_id": 6663,
+    "status": "alias"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "SD03-018",
+    "source_artwork_id": 1170,
+    "target_edition": "ja",
+    "target_artwork_id": 13604,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "Y26-P065",
+    "source_artwork_id": 4864,
+    "target_edition": "ja",
+    "target_artwork_id": 17688,
+    "status": "exact"
+  },
+  {
+    "source_edition": "en",
+    "source_card_code": "Y26-P078",
+    "source_artwork_id": 4866,
+    "target_edition": "ja",
+    "target_artwork_id": 17690,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP01-001",
+    "source_artwork_id": 1446,
+    "target_edition": "ja",
+    "target_artwork_id": 1421,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP01-082",
+    "source_artwork_id": 1468,
+    "target_edition": "ja",
+    "target_artwork_id": 1443,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP01-085",
+    "source_artwork_id": 1469,
+    "target_edition": "ja",
+    "target_artwork_id": 1444,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "BP08-SEC",
+    "source_artwork_id": 15141,
+    "target_edition": "ja",
+    "target_artwork_id": 15131,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "Y26-P065",
+    "source_artwork_id": 17713,
+    "target_edition": "ja",
+    "target_artwork_id": 17688,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ko",
+    "source_card_code": "Y26-P078",
+    "source_artwork_id": 17715,
+    "target_edition": "ja",
+    "target_artwork_id": 17690,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-007",
+    "source_artwork_id": 13561,
+    "target_edition": "en",
+    "target_artwork_id": 1682,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-010",
+    "source_artwork_id": 13569,
+    "target_edition": "en",
+    "target_artwork_id": 9,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-012",
+    "source_artwork_id": 3817,
+    "target_edition": "en",
+    "target_artwork_id": 62,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-013",
+    "source_artwork_id": 1766,
+    "target_edition": "en",
+    "target_artwork_id": 97,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-014",
+    "source_artwork_id": 3809,
+    "target_edition": "en",
+    "target_artwork_id": 98,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-016",
+    "source_artwork_id": 13562,
+    "target_edition": "en",
+    "target_artwork_id": 10,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-019",
+    "source_artwork_id": 16458,
+    "target_edition": "en",
+    "target_artwork_id": 101,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-028",
+    "source_artwork_id": 13570,
+    "target_edition": "en",
+    "target_artwork_id": 15,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-046",
+    "source_artwork_id": 13571,
+    "target_edition": "en",
+    "target_artwork_id": 28,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-055",
+    "source_artwork_id": 3557,
+    "target_edition": "en",
+    "target_artwork_id": 31,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-055",
+    "source_artwork_id": 6304,
+    "target_edition": "en",
+    "target_artwork_id": 31,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-055",
+    "source_artwork_id": 13833,
+    "target_edition": "en",
+    "target_artwork_id": 31,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-059",
+    "source_artwork_id": 3542,
+    "target_edition": "en",
+    "target_artwork_id": 35,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-059",
+    "source_artwork_id": 6540,
+    "target_edition": "en",
+    "target_artwork_id": 35,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-062",
+    "source_artwork_id": 1767,
+    "target_edition": "en",
+    "target_artwork_id": 37,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-063",
+    "source_artwork_id": 1758,
+    "target_edition": "en",
+    "target_artwork_id": 38,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-073",
+    "source_artwork_id": 13572,
+    "target_edition": "en",
+    "target_artwork_id": 130,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-079",
+    "source_artwork_id": 10209,
+    "target_edition": "en",
+    "target_artwork_id": 135,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-082",
+    "source_artwork_id": 13573,
+    "target_edition": "en",
+    "target_artwork_id": 42,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-108",
+    "source_artwork_id": 10211,
+    "target_edition": "en",
+    "target_artwork_id": 156,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-109",
+    "source_artwork_id": 11605,
+    "target_edition": "en",
+    "target_artwork_id": 157,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-001",
+    "source_artwork_id": 1631,
+    "target_edition": "en",
+    "target_artwork_id": 289,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-002",
+    "source_artwork_id": 1632,
+    "target_edition": "en",
+    "target_artwork_id": 290,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-003",
+    "source_artwork_id": 3548,
+    "target_edition": "en",
+    "target_artwork_id": 291,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-005",
+    "source_artwork_id": 1634,
+    "target_edition": "en",
+    "target_artwork_id": 293,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-005",
+    "source_artwork_id": 13563,
+    "target_edition": "en",
+    "target_artwork_id": 293,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-008",
+    "source_artwork_id": 1637,
+    "target_edition": "en",
+    "target_artwork_id": 296,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-009",
+    "source_artwork_id": 1638,
+    "target_edition": "en",
+    "target_artwork_id": 297,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-012",
+    "source_artwork_id": 1641,
+    "target_edition": "en",
+    "target_artwork_id": 300,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-012",
+    "source_artwork_id": 13564,
+    "target_edition": "en",
+    "target_artwork_id": 300,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-013",
+    "source_artwork_id": 6305,
+    "target_edition": "en",
+    "target_artwork_id": 301,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-015",
+    "source_artwork_id": 1644,
+    "target_edition": "en",
+    "target_artwork_id": 303,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-019",
+    "source_artwork_id": 10206,
+    "target_edition": "en",
+    "target_artwork_id": 307,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-023",
+    "source_artwork_id": 1652,
+    "target_edition": "en",
+    "target_artwork_id": 311,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-027",
+    "source_artwork_id": 1656,
+    "target_edition": "en",
+    "target_artwork_id": 315,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-031",
+    "source_artwork_id": 1660,
+    "target_edition": "en",
+    "target_artwork_id": 319,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-031",
+    "source_artwork_id": 10207,
+    "target_edition": "en",
+    "target_artwork_id": 319,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-035",
+    "source_artwork_id": 1664,
+    "target_edition": "en",
+    "target_artwork_id": 323,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-039",
+    "source_artwork_id": 3810,
+    "target_edition": "en",
+    "target_artwork_id": 327,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-040",
+    "source_artwork_id": 3546,
+    "target_edition": "en",
+    "target_artwork_id": 328,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-043",
+    "source_artwork_id": 1672,
+    "target_edition": "en",
+    "target_artwork_id": 331,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-045",
+    "source_artwork_id": 3549,
+    "target_edition": "en",
+    "target_artwork_id": 333,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-046",
+    "source_artwork_id": 1675,
+    "target_edition": "en",
+    "target_artwork_id": 334,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-049",
+    "source_artwork_id": 1678,
+    "target_edition": "en",
+    "target_artwork_id": 337,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-055",
+    "source_artwork_id": 1684,
+    "target_edition": "en",
+    "target_artwork_id": 343,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-061",
+    "source_artwork_id": 1690,
+    "target_edition": "en",
+    "target_artwork_id": 349,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-064",
+    "source_artwork_id": 1693,
+    "target_edition": "en",
+    "target_artwork_id": 352,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-064",
+    "source_artwork_id": 16464,
+    "target_edition": "en",
+    "target_artwork_id": 352,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-065",
+    "source_artwork_id": 1694,
+    "target_edition": "en",
+    "target_artwork_id": 353,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-069",
+    "source_artwork_id": 3820,
+    "target_edition": "en",
+    "target_artwork_id": 881,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-073",
+    "source_artwork_id": 1701,
+    "target_edition": "en",
+    "target_artwork_id": 361,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-076",
+    "source_artwork_id": 1704,
+    "target_edition": "en",
+    "target_artwork_id": 364,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-079",
+    "source_artwork_id": 1707,
+    "target_edition": "en",
+    "target_artwork_id": 367,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-082",
+    "source_artwork_id": 1710,
+    "target_edition": "en",
+    "target_artwork_id": 370,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-082",
+    "source_artwork_id": 10265,
+    "target_edition": "en",
+    "target_artwork_id": 1687,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-082",
+    "source_artwork_id": 13583,
+    "target_edition": "en",
+    "target_artwork_id": 370,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-083",
+    "source_artwork_id": 3826,
+    "target_edition": "en",
+    "target_artwork_id": 371,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-083",
+    "source_artwork_id": 10266,
+    "target_edition": "en",
+    "target_artwork_id": 895,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-086",
+    "source_artwork_id": 1714,
+    "target_edition": "en",
+    "target_artwork_id": 374,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-086",
+    "source_artwork_id": 10267,
+    "target_edition": "en",
+    "target_artwork_id": 1689,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-086",
+    "source_artwork_id": 13584,
+    "target_edition": "en",
+    "target_artwork_id": 374,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-089",
+    "source_artwork_id": 1717,
+    "target_edition": "en",
+    "target_artwork_id": 377,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-090",
+    "source_artwork_id": 1718,
+    "target_edition": "en",
+    "target_artwork_id": 378,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-091",
+    "source_artwork_id": 1719,
+    "target_edition": "en",
+    "target_artwork_id": 379,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-098",
+    "source_artwork_id": 1726,
+    "target_edition": "en",
+    "target_artwork_id": 386,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-102",
+    "source_artwork_id": 13618,
+    "target_edition": "en",
+    "target_artwork_id": 390,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-103",
+    "source_artwork_id": 13619,
+    "target_edition": "en",
+    "target_artwork_id": 391,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-104",
+    "source_artwork_id": 8630,
+    "target_edition": "en",
+    "target_artwork_id": 392,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-001",
+    "source_artwork_id": 3955,
+    "target_edition": "en",
+    "target_artwork_id": 719,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-004",
+    "source_artwork_id": 4341,
+    "target_edition": "en",
+    "target_artwork_id": 722,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-007",
+    "source_artwork_id": 4344,
+    "target_edition": "en",
+    "target_artwork_id": 725,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-007",
+    "source_artwork_id": 13565,
+    "target_edition": "en",
+    "target_artwork_id": 725,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-010",
+    "source_artwork_id": 4347,
+    "target_edition": "en",
+    "target_artwork_id": 728,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-013",
+    "source_artwork_id": 4350,
+    "target_edition": "en",
+    "target_artwork_id": 731,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-016",
+    "source_artwork_id": 4353,
+    "target_edition": "en",
+    "target_artwork_id": 734,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-019",
+    "source_artwork_id": 4356,
+    "target_edition": "en",
+    "target_artwork_id": 737,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-022",
+    "source_artwork_id": 4359,
+    "target_edition": "en",
+    "target_artwork_id": 740,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-025",
+    "source_artwork_id": 4362,
+    "target_edition": "en",
+    "target_artwork_id": 743,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-029",
+    "source_artwork_id": 4366,
+    "target_edition": "en",
+    "target_artwork_id": 747,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-031",
+    "source_artwork_id": 4368,
+    "target_edition": "en",
+    "target_artwork_id": 749,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-031",
+    "source_artwork_id": 6556,
+    "target_edition": "en",
+    "target_artwork_id": 749,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-032",
+    "source_artwork_id": 4369,
+    "target_edition": "en",
+    "target_artwork_id": 750,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-033",
+    "source_artwork_id": 6307,
+    "target_edition": "en",
+    "target_artwork_id": 751,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-035",
+    "source_artwork_id": 4372,
+    "target_edition": "en",
+    "target_artwork_id": 753,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-038",
+    "source_artwork_id": 4375,
+    "target_edition": "en",
+    "target_artwork_id": 756,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-039",
+    "source_artwork_id": 4376,
+    "target_edition": "en",
+    "target_artwork_id": 757,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-039",
+    "source_artwork_id": 10210,
+    "target_edition": "en",
+    "target_artwork_id": 757,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-042",
+    "source_artwork_id": 4379,
+    "target_edition": "en",
+    "target_artwork_id": 760,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-046",
+    "source_artwork_id": 4383,
+    "target_edition": "en",
+    "target_artwork_id": 764,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-051",
+    "source_artwork_id": 4388,
+    "target_edition": "en",
+    "target_artwork_id": 769,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-059",
+    "source_artwork_id": 4396,
+    "target_edition": "en",
+    "target_artwork_id": 777,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-059",
+    "source_artwork_id": 13566,
+    "target_edition": "en",
+    "target_artwork_id": 777,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-063",
+    "source_artwork_id": 4400,
+    "target_edition": "en",
+    "target_artwork_id": 781,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-066",
+    "source_artwork_id": 4403,
+    "target_edition": "en",
+    "target_artwork_id": 784,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-069",
+    "source_artwork_id": 4406,
+    "target_edition": "en",
+    "target_artwork_id": 787,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-073",
+    "source_artwork_id": 4410,
+    "target_edition": "en",
+    "target_artwork_id": 791,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-081",
+    "source_artwork_id": 4418,
+    "target_edition": "en",
+    "target_artwork_id": 799,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-085",
+    "source_artwork_id": 4422,
+    "target_edition": "en",
+    "target_artwork_id": 803,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-087",
+    "source_artwork_id": 4424,
+    "target_edition": "en",
+    "target_artwork_id": 805,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-091",
+    "source_artwork_id": 4428,
+    "target_edition": "en",
+    "target_artwork_id": 809,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-097",
+    "source_artwork_id": 4434,
+    "target_edition": "en",
+    "target_artwork_id": 815,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-098",
+    "source_artwork_id": 3811,
+    "target_edition": "en",
+    "target_artwork_id": 816,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-103",
+    "source_artwork_id": 13620,
+    "target_edition": "en",
+    "target_artwork_id": 821,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-104",
+    "source_artwork_id": 13621,
+    "target_edition": "en",
+    "target_artwork_id": 822,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-105",
+    "source_artwork_id": 10212,
+    "target_edition": "en",
+    "target_artwork_id": 823,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-106",
+    "source_artwork_id": 13622,
+    "target_edition": "en",
+    "target_artwork_id": 824,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-107",
+    "source_artwork_id": 13623,
+    "target_edition": "en",
+    "target_artwork_id": 825,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-109",
+    "source_artwork_id": 13624,
+    "target_edition": "en",
+    "target_artwork_id": 827,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-001",
+    "source_artwork_id": 6833,
+    "target_edition": "en",
+    "target_artwork_id": 1010,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-002",
+    "source_artwork_id": 6834,
+    "target_edition": "en",
+    "target_artwork_id": 1011,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-005",
+    "source_artwork_id": 6837,
+    "target_edition": "en",
+    "target_artwork_id": 1014,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-005",
+    "source_artwork_id": 13567,
+    "target_edition": "en",
+    "target_artwork_id": 1014,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-008",
+    "source_artwork_id": 6840,
+    "target_edition": "en",
+    "target_artwork_id": 1017,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-008",
+    "source_artwork_id": 13574,
+    "target_edition": "en",
+    "target_artwork_id": 1017,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-011",
+    "source_artwork_id": 6843,
+    "target_edition": "en",
+    "target_artwork_id": 1020,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-012",
+    "source_artwork_id": 8631,
+    "target_edition": "en",
+    "target_artwork_id": 1021,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-014",
+    "source_artwork_id": 6846,
+    "target_edition": "en",
+    "target_artwork_id": 1023,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-014",
+    "source_artwork_id": 13568,
+    "target_edition": "en",
+    "target_artwork_id": 1023,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-015",
+    "source_artwork_id": 10466,
+    "target_edition": "en",
+    "target_artwork_id": 1024,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-017",
+    "source_artwork_id": 6849,
+    "target_edition": "en",
+    "target_artwork_id": 1026,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-020",
+    "source_artwork_id": 6852,
+    "target_edition": "en",
+    "target_artwork_id": 1029,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-023",
+    "source_artwork_id": 6855,
+    "target_edition": "en",
+    "target_artwork_id": 1032,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-026",
+    "source_artwork_id": 6858,
+    "target_edition": "en",
+    "target_artwork_id": 1035,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-027",
+    "source_artwork_id": 6859,
+    "target_edition": "en",
+    "target_artwork_id": 1036,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-030",
+    "source_artwork_id": 6862,
+    "target_edition": "en",
+    "target_artwork_id": 1039,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-033",
+    "source_artwork_id": 6865,
+    "target_edition": "en",
+    "target_artwork_id": 1042,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-034",
+    "source_artwork_id": 6866,
+    "target_edition": "en",
+    "target_artwork_id": 1043,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-037",
+    "source_artwork_id": 6869,
+    "target_edition": "en",
+    "target_artwork_id": 1046,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-048",
+    "source_artwork_id": 6880,
+    "target_edition": "en",
+    "target_artwork_id": 1057,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-056",
+    "source_artwork_id": 6888,
+    "target_edition": "en",
+    "target_artwork_id": 1065,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-057",
+    "source_artwork_id": 6889,
+    "target_edition": "en",
+    "target_artwork_id": 1066,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-058",
+    "source_artwork_id": 10205,
+    "target_edition": "en",
+    "target_artwork_id": 1067,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-060",
+    "source_artwork_id": 6892,
+    "target_edition": "en",
+    "target_artwork_id": 1069,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-063",
+    "source_artwork_id": 6895,
+    "target_edition": "en",
+    "target_artwork_id": 1072,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-066",
+    "source_artwork_id": 6898,
+    "target_edition": "en",
+    "target_artwork_id": 1075,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-069",
+    "source_artwork_id": 6901,
+    "target_edition": "en",
+    "target_artwork_id": 1078,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-072",
+    "source_artwork_id": 6904,
+    "target_edition": "en",
+    "target_artwork_id": 1081,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-072",
+    "source_artwork_id": 16460,
+    "target_edition": "en",
+    "target_artwork_id": 1081,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-073",
+    "source_artwork_id": 6905,
+    "target_edition": "en",
+    "target_artwork_id": 1082,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-076",
+    "source_artwork_id": 6908,
+    "target_edition": "en",
+    "target_artwork_id": 1085,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-084",
+    "source_artwork_id": 6916,
+    "target_edition": "en",
+    "target_artwork_id": 1093,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-088",
+    "source_artwork_id": 6920,
+    "target_edition": "en",
+    "target_artwork_id": 1097,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-091",
+    "source_artwork_id": 6923,
+    "target_edition": "en",
+    "target_artwork_id": 1100,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-093",
+    "source_artwork_id": 6925,
+    "target_edition": "en",
+    "target_artwork_id": 1102,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-094",
+    "source_artwork_id": 6926,
+    "target_edition": "en",
+    "target_artwork_id": 1103,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-100",
+    "source_artwork_id": 6932,
+    "target_edition": "en",
+    "target_artwork_id": 1109,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-104",
+    "source_artwork_id": 13627,
+    "target_edition": "en",
+    "target_artwork_id": 1113,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-105",
+    "source_artwork_id": 13628,
+    "target_edition": "en",
+    "target_artwork_id": 1114,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-106",
+    "source_artwork_id": 13629,
+    "target_edition": "en",
+    "target_artwork_id": 1115,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-039",
+    "source_artwork_id": 13832,
+    "target_edition": "en",
+    "target_artwork_id": 1233,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-042",
+    "source_artwork_id": 10141,
+    "target_edition": "en",
+    "target_artwork_id": 1236,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-108",
+    "source_artwork_id": 11602,
+    "target_edition": "en",
+    "target_artwork_id": 1302,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-108",
+    "source_artwork_id": 11603,
+    "target_edition": "en",
+    "target_artwork_id": 1302,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-108",
+    "source_artwork_id": 11604,
+    "target_edition": "en",
+    "target_artwork_id": 1302,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP06-065",
+    "source_artwork_id": 11627,
+    "target_edition": "en",
+    "target_artwork_id": 1759,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP06-073",
+    "source_artwork_id": 13679,
+    "target_edition": "en",
+    "target_artwork_id": 1767,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP07-063",
+    "source_artwork_id": 16454,
+    "target_edition": "en",
+    "target_artwork_id": 3179,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP08-008",
+    "source_artwork_id": 16462,
+    "target_edition": "en",
+    "target_artwork_id": 4004,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP08-079",
+    "source_artwork_id": 16463,
+    "target_edition": "en",
+    "target_artwork_id": 4095,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP08-088",
+    "source_artwork_id": 16465,
+    "target_edition": "en",
+    "target_artwork_id": 4107,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP08-111",
+    "source_artwork_id": 16461,
+    "target_edition": "en",
+    "target_artwork_id": 4136,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP09-001",
+    "source_artwork_id": 16470,
+    "target_edition": "en",
+    "target_artwork_id": 4288,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP09-006",
+    "source_artwork_id": 16456,
+    "target_edition": "en",
+    "target_artwork_id": 4293,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP09-039",
+    "source_artwork_id": 16457,
+    "target_edition": "en",
+    "target_artwork_id": 4326,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP09-056",
+    "source_artwork_id": 16469,
+    "target_edition": "en",
+    "target_artwork_id": 4343,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP09-093",
+    "source_artwork_id": 16467,
+    "target_edition": "en",
+    "target_artwork_id": 4380,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD01-003",
+    "source_artwork_id": 3555,
+    "target_edition": "en",
+    "target_artwork_id": 67,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD01-003",
+    "source_artwork_id": 3556,
+    "target_edition": "en",
+    "target_artwork_id": 876,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD02-002",
+    "source_artwork_id": 6303,
+    "target_edition": "en",
+    "target_artwork_id": 73,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD02-003",
+    "source_artwork_id": 10208,
+    "target_edition": "en",
+    "target_artwork_id": 74,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD02-014",
+    "source_artwork_id": 6306,
+    "target_edition": "en",
+    "target_artwork_id": 79,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-006",
+    "source_artwork_id": 6656,
+    "target_edition": "en",
+    "target_artwork_id": 1158,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-008",
+    "source_artwork_id": 8561,
+    "target_edition": "en",
+    "target_artwork_id": 1160,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-013",
+    "source_artwork_id": 6663,
+    "target_edition": "en",
+    "target_artwork_id": 1165,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-018",
+    "source_artwork_id": 6668,
+    "target_edition": "en",
+    "target_artwork_id": 1170,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-019",
+    "source_artwork_id": 13625,
+    "target_edition": "en",
+    "target_artwork_id": 1171,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-020",
+    "source_artwork_id": 13626,
+    "target_edition": "en",
+    "target_artwork_id": 1172,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD04-003",
+    "source_artwork_id": 16468,
+    "target_edition": "en",
+    "target_artwork_id": 4570,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "UD01-002",
+    "source_artwork_id": 16459,
+    "target_edition": "en",
+    "target_artwork_id": 1671,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "UD01-010",
+    "source_artwork_id": 13630,
+    "target_edition": "en",
+    "target_artwork_id": 1679,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-007",
+    "source_artwork_id": 13561,
+    "target_edition": "ko",
+    "target_artwork_id": 968,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-010",
+    "source_artwork_id": 13569,
+    "target_edition": "ko",
+    "target_artwork_id": 502,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-012",
+    "source_artwork_id": 3817,
+    "target_edition": "ko",
+    "target_artwork_id": 555,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-014",
+    "source_artwork_id": 3809,
+    "target_edition": "ko",
+    "target_artwork_id": 972,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-016",
+    "source_artwork_id": 13562,
+    "target_edition": "ko",
+    "target_artwork_id": 503,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-017",
+    "source_artwork_id": 3554,
+    "target_edition": "ko",
+    "target_artwork_id": 974,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-028",
+    "source_artwork_id": 13570,
+    "target_edition": "ko",
+    "target_artwork_id": 508,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-046",
+    "source_artwork_id": 13571,
+    "target_edition": "ko",
+    "target_artwork_id": 521,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-055",
+    "source_artwork_id": 3557,
+    "target_edition": "ko",
+    "target_artwork_id": 524,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-055",
+    "source_artwork_id": 13833,
+    "target_edition": "ko",
+    "target_artwork_id": 524,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-059",
+    "source_artwork_id": 3542,
+    "target_edition": "ko",
+    "target_artwork_id": 528,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-059",
+    "source_artwork_id": 6540,
+    "target_edition": "ko",
+    "target_artwork_id": 528,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-060",
+    "source_artwork_id": 162,
+    "target_edition": "ko",
+    "target_artwork_id": 529,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-062",
+    "source_artwork_id": 1767,
+    "target_edition": "ko",
+    "target_artwork_id": 530,
+    "status": "exact"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-073",
+    "source_artwork_id": 13572,
+    "target_edition": "ko",
+    "target_artwork_id": 1004,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-074",
+    "source_artwork_id": 3543,
+    "target_edition": "ko",
+    "target_artwork_id": 1005,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-082",
+    "source_artwork_id": 13573,
+    "target_edition": "ko",
+    "target_artwork_id": 535,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-001",
+    "source_artwork_id": 13575,
+    "target_edition": "ko",
+    "target_artwork_id": 1768,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-005",
+    "source_artwork_id": 13563,
+    "target_edition": "ko",
+    "target_artwork_id": 1771,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-012",
+    "source_artwork_id": 13564,
+    "target_edition": "ko",
+    "target_artwork_id": 1778,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-015",
+    "source_artwork_id": 13576,
+    "target_edition": "ko",
+    "target_artwork_id": 1781,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-019",
+    "source_artwork_id": 10206,
+    "target_edition": "ko",
+    "target_artwork_id": 1785,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-027",
+    "source_artwork_id": 13577,
+    "target_edition": "ko",
+    "target_artwork_id": 1793,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-031",
+    "source_artwork_id": 10207,
+    "target_edition": "ko",
+    "target_artwork_id": 1797,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-031",
+    "source_artwork_id": 13578,
+    "target_edition": "ko",
+    "target_artwork_id": 1797,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-039",
+    "source_artwork_id": 3810,
+    "target_edition": "ko",
+    "target_artwork_id": 1805,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-040",
+    "source_artwork_id": 3541,
+    "target_edition": "ko",
+    "target_artwork_id": 1806,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-043",
+    "source_artwork_id": 13579,
+    "target_edition": "ko",
+    "target_artwork_id": 1809,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-045",
+    "source_artwork_id": 3549,
+    "target_edition": "ko",
+    "target_artwork_id": 1811,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-046",
+    "source_artwork_id": 13580,
+    "target_edition": "ko",
+    "target_artwork_id": 1812,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-061",
+    "source_artwork_id": 13581,
+    "target_edition": "ko",
+    "target_artwork_id": 1827,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-073",
+    "source_artwork_id": 13582,
+    "target_edition": "ko",
+    "target_artwork_id": 1838,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-082",
+    "source_artwork_id": 13583,
+    "target_edition": "ko",
+    "target_artwork_id": 1847,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-086",
+    "source_artwork_id": 13584,
+    "target_edition": "ko",
+    "target_artwork_id": 1851,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-089",
+    "source_artwork_id": 13585,
+    "target_edition": "ko",
+    "target_artwork_id": 1854,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-090",
+    "source_artwork_id": 13586,
+    "target_edition": "ko",
+    "target_artwork_id": 1855,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-102",
+    "source_artwork_id": 13618,
+    "target_edition": "ko",
+    "target_artwork_id": 1867,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-103",
+    "source_artwork_id": 13619,
+    "target_edition": "ko",
+    "target_artwork_id": 1868,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-104",
+    "source_artwork_id": 8630,
+    "target_edition": "ko",
+    "target_artwork_id": 1869,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-001",
+    "source_artwork_id": 13587,
+    "target_edition": "ko",
+    "target_artwork_id": 4620,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-007",
+    "source_artwork_id": 13565,
+    "target_edition": "ko",
+    "target_artwork_id": 4626,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-010",
+    "source_artwork_id": 13588,
+    "target_edition": "ko",
+    "target_artwork_id": 4629,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-016",
+    "source_artwork_id": 13589,
+    "target_edition": "ko",
+    "target_artwork_id": 4635,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-019",
+    "source_artwork_id": 13590,
+    "target_edition": "ko",
+    "target_artwork_id": 4638,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-025",
+    "source_artwork_id": 13591,
+    "target_edition": "ko",
+    "target_artwork_id": 4644,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-032",
+    "source_artwork_id": 13592,
+    "target_edition": "ko",
+    "target_artwork_id": 4651,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-035",
+    "source_artwork_id": 13593,
+    "target_edition": "ko",
+    "target_artwork_id": 4654,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-039",
+    "source_artwork_id": 13594,
+    "target_edition": "ko",
+    "target_artwork_id": 4658,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-042",
+    "source_artwork_id": 13595,
+    "target_edition": "ko",
+    "target_artwork_id": 4661,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-046",
+    "source_artwork_id": 13596,
+    "target_edition": "ko",
+    "target_artwork_id": 4665,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-051",
+    "source_artwork_id": 13597,
+    "target_edition": "ko",
+    "target_artwork_id": 4670,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-059",
+    "source_artwork_id": 13566,
+    "target_edition": "ko",
+    "target_artwork_id": 4678,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-063",
+    "source_artwork_id": 13598,
+    "target_edition": "ko",
+    "target_artwork_id": 4682,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-066",
+    "source_artwork_id": 13599,
+    "target_edition": "ko",
+    "target_artwork_id": 4685,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-073",
+    "source_artwork_id": 13600,
+    "target_edition": "ko",
+    "target_artwork_id": 4692,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-081",
+    "source_artwork_id": 13601,
+    "target_edition": "ko",
+    "target_artwork_id": 4700,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-087",
+    "source_artwork_id": 13602,
+    "target_edition": "ko",
+    "target_artwork_id": 4706,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-091",
+    "source_artwork_id": 13603,
+    "target_edition": "ko",
+    "target_artwork_id": 4710,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-098",
+    "source_artwork_id": 3811,
+    "target_edition": "ko",
+    "target_artwork_id": 4717,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-103",
+    "source_artwork_id": 13620,
+    "target_edition": "ko",
+    "target_artwork_id": 4722,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-104",
+    "source_artwork_id": 13621,
+    "target_edition": "ko",
+    "target_artwork_id": 4723,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-106",
+    "source_artwork_id": 13622,
+    "target_edition": "ko",
+    "target_artwork_id": 4725,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-107",
+    "source_artwork_id": 13623,
+    "target_edition": "ko",
+    "target_artwork_id": 4726,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP03-109",
+    "source_artwork_id": 13624,
+    "target_edition": "ko",
+    "target_artwork_id": 4728,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-001",
+    "source_artwork_id": 13605,
+    "target_edition": "ko",
+    "target_artwork_id": 8133,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-005",
+    "source_artwork_id": 13567,
+    "target_edition": "ko",
+    "target_artwork_id": 8137,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-008",
+    "source_artwork_id": 13574,
+    "target_edition": "ko",
+    "target_artwork_id": 8140,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-011",
+    "source_artwork_id": 13606,
+    "target_edition": "ko",
+    "target_artwork_id": 8143,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-012",
+    "source_artwork_id": 8631,
+    "target_edition": "ko",
+    "target_artwork_id": 8144,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-014",
+    "source_artwork_id": 13568,
+    "target_edition": "ko",
+    "target_artwork_id": 8146,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-017",
+    "source_artwork_id": 13607,
+    "target_edition": "ko",
+    "target_artwork_id": 8149,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-020",
+    "source_artwork_id": 13608,
+    "target_edition": "ko",
+    "target_artwork_id": 8152,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-034",
+    "source_artwork_id": 13609,
+    "target_edition": "ko",
+    "target_artwork_id": 8166,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-037",
+    "source_artwork_id": 13610,
+    "target_edition": "ko",
+    "target_artwork_id": 8169,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-056",
+    "source_artwork_id": 13611,
+    "target_edition": "ko",
+    "target_artwork_id": 8188,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-058",
+    "source_artwork_id": 10205,
+    "target_edition": "ko",
+    "target_artwork_id": 8190,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-063",
+    "source_artwork_id": 13612,
+    "target_edition": "ko",
+    "target_artwork_id": 8195,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-066",
+    "source_artwork_id": 13613,
+    "target_edition": "ko",
+    "target_artwork_id": 8198,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-084",
+    "source_artwork_id": 13614,
+    "target_edition": "ko",
+    "target_artwork_id": 8216,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-093",
+    "source_artwork_id": 13615,
+    "target_edition": "ko",
+    "target_artwork_id": 8225,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-094",
+    "source_artwork_id": 13616,
+    "target_edition": "ko",
+    "target_artwork_id": 8226,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-100",
+    "source_artwork_id": 13617,
+    "target_edition": "ko",
+    "target_artwork_id": 8232,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-104",
+    "source_artwork_id": 13627,
+    "target_edition": "ko",
+    "target_artwork_id": 8236,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-105",
+    "source_artwork_id": 13628,
+    "target_edition": "ko",
+    "target_artwork_id": 8237,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP04-106",
+    "source_artwork_id": 13629,
+    "target_edition": "ko",
+    "target_artwork_id": 8238,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-039",
+    "source_artwork_id": 13832,
+    "target_edition": "ko",
+    "target_artwork_id": 9843,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-042",
+    "source_artwork_id": 10141,
+    "target_edition": "ko",
+    "target_artwork_id": 9846,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-108",
+    "source_artwork_id": 11602,
+    "target_edition": "ko",
+    "target_artwork_id": 9912,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-108",
+    "source_artwork_id": 11603,
+    "target_edition": "ko",
+    "target_artwork_id": 9912,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP05-108",
+    "source_artwork_id": 11604,
+    "target_edition": "ko",
+    "target_artwork_id": 9912,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP06-065",
+    "source_artwork_id": 11627,
+    "target_edition": "ko",
+    "target_artwork_id": 10958,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP06-073",
+    "source_artwork_id": 13679,
+    "target_edition": "ko",
+    "target_artwork_id": 10966,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP07-063",
+    "source_artwork_id": 16454,
+    "target_edition": "ko",
+    "target_artwork_id": 13335,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-008",
+    "source_artwork_id": 8561,
+    "target_edition": "ko",
+    "target_artwork_id": 6800,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-018",
+    "source_artwork_id": 13604,
+    "target_edition": "ko",
+    "target_artwork_id": 6810,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-019",
+    "source_artwork_id": 13625,
+    "target_edition": "ko",
+    "target_artwork_id": 6811,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "SD03-020",
+    "source_artwork_id": 13626,
+    "target_edition": "ko",
+    "target_artwork_id": 6812,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "UD01-002",
+    "source_artwork_id": 16459,
+    "target_edition": "ko",
+    "target_artwork_id": 10270,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "UD01-010",
+    "source_artwork_id": 13630,
+    "target_edition": "ko",
+    "target_artwork_id": 10278,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP01-017",
+    "source_artwork_id": 3554,
+    "target_edition": "en",
+    "target_artwork_id": 100,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-098",
+    "source_artwork_id": 3553,
+    "target_edition": "en",
+    "target_artwork_id": 386,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "BP02-098",
+    "source_artwork_id": 3553,
+    "target_edition": "ko",
+    "target_artwork_id": 8628,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-040",
+    "source_artwork_id": 3552,
+    "target_edition": "en",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "Y26-P061",
+    "source_artwork_id": 16466,
+    "target_edition": "en",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 148,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 149,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 150,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 151,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 152,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 153,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 154,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 155,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 156,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 157,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-001",
+    "source_artwork_id": 158,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_card_code": "PR-040",
+    "source_artwork_id": 3552,
+    "target_edition": "ko",
+    "target_artwork_id": null,
+    "status": "unavailable"
+  },
+  {
+    "source_edition": "ja",
+    "source_artwork_id": 16581,
+    "source_card_code": "BP01-049",
+    "target_edition": "en",
+    "target_artwork_id": 117,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_artwork_id": 16580,
+    "source_card_code": "SD01-002",
+    "target_edition": "en",
+    "target_artwork_id": 66,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_artwork_id": 16581,
+    "source_card_code": "BP01-049",
+    "target_edition": "ko",
+    "target_artwork_id": 991,
+    "status": "alias"
+  },
+  {
+    "source_edition": "ja",
+    "source_artwork_id": 16580,
+    "source_card_code": "SD01-002",
+    "target_edition": "ko",
+    "target_artwork_id": 559,
+    "status": "alias"
+  }
+]

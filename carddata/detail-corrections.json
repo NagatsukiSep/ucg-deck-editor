@@ -1,0 +1,21 @@
+[
+  {
+    "edition": "ko",
+    "id": 15141,
+    "code": "BP08-SEC",
+    "fields": {
+      "singleVal": 9000
+    },
+    "reason": "Confirmed from the Korean card face. The official detail response currently reports 7000."
+  },
+  {
+    "edition": "ja",
+    "id": 3553,
+    "code": "BP02-098",
+    "fields": {
+      "singleVal": 5000,
+      "doubleVal": 10000
+    },
+    "reason": "The official Japanese card face shows 5000/10000 for artwork 3553. The official detail response reports 10000/16000."
+  }
+]

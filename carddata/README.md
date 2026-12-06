@@ -138,11 +138,21 @@ but cannot be copied into the V2 editor. Boost cards have their own search tab.
 
 The home page and empty editor accept a published official deck code or the
 `getPublishDetail?code=...` URL. `POST /api/official-deck` signs requests on the
-server and joins official artwork ids against `cards_v2`. It never saves a deck
-automatically. All five official card lists, including boost cards, are imported.
-Missing local card ids reject the import rather than silently omitting cards.
-Successful responses are cached for five minutes in `.cache/official-decks`;
-concurrent requests for the same code share one upstream request.
+server. The importer detects the source edition from the official image URL of
+every card. Unrecognized or mixed editions stop the import. All five official
+card lists are included. The editor opens with the original edition, artwork
+IDs and quantities when the request omits a target edition. The home page and
+the empty editor let users pick the target edition for an official import. Cards in another edition are converted
+where mappings exist, and any unconverted cards are listed in the editor. Successful official responses are cached for five
+minutes in `.cache/official-decks`. Concurrent requests for the same code share
+one upstream request.
+
+The deck detail page lets users select a target edition and opens its editor
+with the cards that can be converted. Artwork mappings and aliases preserve
+copy counts during conversion. The editor lists any missing cards and copies
+left out because of the target edition's copy limits. For conversions
+between Korean and US English, the server follows the two artwork mappings via
+Japanese. The copy limits are checked in the final target edition.
 
 Deployments may configure `UCG_API_SIGNING_KEY` as a server-only secret. Local
 development can reuse `.cache/signing-key.txt`. If neither exists, the server
@@ -153,6 +163,102 @@ the in-memory cache. An official application format change may require updating
 the extractor or configuring the environment variable. Neither the key nor API signing
 headers are returned to the browser. The official API host is fixed; pasted URLs
 are used only to extract and validate the code.
+
+### Provision the regional catalogs
+
+The regional importer generates SQL by default. From the repository root:
+
+```sh
+python3 carddata/import-v2.py --edition en
+python3 carddata/import-v2.py --edition ko
+```
+
+This fetches the US English and Korean listings and card details into separate
+caches under `.cache/editions`. It writes `.cache/cards-v2-en.sql` and
+`.cache/cards-v2-ko.sql`. Review the output and use `--edition en --offline --apply`
+and `--edition ko --offline --apply` with the intended database configuration.
+The SQL includes migration `004-regional-cards.sql` and stores artwork IDs
+under `(edition, id)`. A full catalog for each edition is needed for searching,
+importing and restoring its decks. Use `--refresh-list` to update a cached
+listing. Japanese catalog commands keep using the existing Japanese table.
+
+Japanese deck rows retain their existing JSON array. Regional deck rows store
+the edition with the ordered ID/quantity array in `deck_cards`. The
+`/api/proxy/deck` response exposes the edition separately and returns the same
+ordered card-array format to callers.
+
+The importer preserves the official detail JSON for every artwork in each
+edition, including card name, character name, subtitle, effect text and flavor
+text (`other` in the official response). Keyword search uses those fields,
+available pronunciations, card numbers and management numbers in the selected
+edition. Confirmed discrepancies in official detail data are kept in
+`detail-corrections.json` by edition, artwork ID and card number. Imports and
+mapping generation apply those fields while retaining the original cached
+response.
+
+### Build artwork conversion mappings
+
+The editor uses mappings between Japanese artwork IDs and either Korean or
+US English artwork IDs. Reviewed choices in `artwork-overrides.json` take
+priority over automatic matches. Automatic matching requires a unique
+card number and management number in both editions. Conflicting artist,
+rarity or gameplay metadata prevents an automatic match. A reviewed same-artwork
+choice with conflicting gameplay metadata is recorded for review and excluded
+from deck conversion. A unique confirmed exact match can be used in the reverse
+direction. Aliases are directional. Cards with no corresponding artwork are
+left out of the converted draft and listed when the editor opens.
+
+A reviewed no-match choice uses `status: "unavailable"` with a null
+`target_artwork_id`. It blocks automatic matches for that one direction until
+the decision is updated. Databases with the original artwork mapping table
+need migration `007-artwork-conversion-unavailable.sql` before applying these
+choices.
+
+After importing the catalogs, generate and review the SQL:
+
+```sh
+python3 carddata/import-v2.py --build-artwork-mappings
+```
+
+The command uses the complete local caches and writes
+`.cache/artwork-conversion-mappings.sql`. Apply with
+`--build-artwork-mappings --apply` against the catalog database.
+The transaction replaces the mapping table and filters out entries whose
+artwork IDs are missing from the registered catalogs. Refresh after
+updating catalogs or manual choices.
+
+### Review artwork locally
+
+Start the app locally for image thumbnails. Run the review tool from the
+repository root and open the loopback URL it prints:
+
+```sh
+python3 carddata/artwork-review.py --code-prefix EXB01- --serve
+```
+
+The default report shows unresolved or flagged mappings in all four directions.
+Use `--include-resolved` with a prefix to recheck existing matches. Use
+`--app-url http://127.0.0.1:3001` if the app uses a different port. The generated
+page is written to the ignored `.cache/artwork-review/` directory outside
+`public/`, and its server binds only to `127.0.0.1`.
+
+Compare the source artwork and target candidates. Select the same artwork when
+verified, an alias when the gameplay content is equivalent but the artwork
+differs, or no match when confirmed. Investigate differences in BP, type or
+level against the printed cards. If the API data is wrong, record the verified
+fields in `detail-corrections.json` before rebuilding. Artist and management
+numbers can differ or be incorrect, so use the images to verify artwork.
+
+Export the choices and merge them using:
+
+```sh
+python3 carddata/artwork-review.py --merge /path/to/ucg-artwork-selections.json
+```
+
+The merge validates the selected artwork IDs, preserves earlier decisions
+outside the export and writes only the local override file. Review its diff,
+then rebuild the mapping SQL. Apply catalog or mapping changes to a database
+only when that database is in the task's scope.
 
 ### Verified character-name translations
 
