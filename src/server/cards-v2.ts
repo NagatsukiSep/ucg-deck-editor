@@ -101,6 +101,8 @@ export async function searchCards(q: URLSearchParams, count: boolean, edition: D
   const offset = Math.max(0, Number(q.get('offset')) || 0), limit = Math.min(100, Math.max(1, Number(q.get('per_page')) || 20));
   return grouped.slice(offset, offset + limit);
 }
+export class DeckValidationError extends Error {}
+
 export async function saveV2Deck(body: { deck_cards?: string; card_data_version?: number; edition?: DeckEdition }) {
   if (body.card_data_version !== 2) throw new Error('V2 required');
   const edition = body.edition ?? 'ja';
@@ -108,24 +110,29 @@ export async function saveV2Deck(body: { deck_cards?: string; card_data_version?
   const input = JSON.parse(body.deck_cards || 'null');
   if (!Array.isArray(input) || input.length > 50) throw new Error('Invalid deck');
   const all = new Map((await catalog(edition)).map(c => [c.id, c]));
-  const seen = new Set<string>(), groups = new Map<string, {count:number; limit:number}>();
+  const seen = new Set<string>();
+  const groups = new Map<string, {name: string; count: number; limit: number}>();
   let total = 0;
   const cards = input.map((v: {id: unknown; count: number}) => {
     const id = String(v.id), card = all.get(id);
-    if (!card || seen.has(id) || !Number.isInteger(v.count) || v.count < 1 || v.count > 50) throw new Error('Invalid card');
+    if (!card) throw new DeckValidationError(`Card artwork ID ${id} was not found in edition ${edition}.`);
+    if (seen.has(id)) throw new DeckValidationError(`Combine entries for card artwork ID ${id} into one count.`);
+    if (!Number.isInteger(v.count) || v.count < 1 || v.count > 50) throw new DeckValidationError(`Invalid count for card artwork ID ${id}.`);
     seen.add(id); total += v.count;
     const key = card.group_key!, prev = groups.get(key);
-    groups.set(key, {count: (prev?.count || 0) + v.count, limit: Math.min(prev?.limit ?? 50, card.limit_count ?? 4)});
+    groups.set(key, {name: card.detail_name, count: (prev?.count || 0) + v.count, limit: Math.min(prev?.limit ?? 50, card.limit_count ?? 4)});
     return {id, count:v.count};
   });
-  if (total !== 50 || [...groups.values()].some(g => g.count > g.limit)) throw new Error('Invalid deck limits');
+  if (total !== 50) throw new DeckValidationError(`A deck must contain 50 cards. Received ${total}.`);
+  const overLimit = [...groups.values()].find(group => group.count > group.limit);
+  if (overLimit) throw new DeckValidationError(`${overLimit.name} has ${overLimit.count} copies across artworks. The limit is ${overLimit.limit}.`);
   const code = randomBytes(8).toString('hex');
   await pool.execute('INSERT INTO decks (deck_code,deck_cards,card_data_version) VALUES (?,?,2)', [code, JSON.stringify(edition === 'ja' ? cards : {edition, cards})]);
   return [{deck_code:code}];
 }
 
-export async function legacyDetails(ids: string[]) {
+export async function legacyDetails(ids: string[]): Promise<Pick<CardDetail, 'id' | 'detail_name' | 'code'>[]> {
   if (!ids.length || ids.length > 100 || ids.some(id => !/^\d+$/.test(id))) return [];
   const [rows] = await pool.execute<RowDataPacket[]>(`SELECT id, detail_name, image_url, thumbnail_image_url, level, character_name, feature_value, type_value FROM cards WHERE id IN (${ids.map(() => '?').join(',')})`, ids);
-  return rows.map(r => ({ ...r, id: String(r.id) }));
+  return rows.map(r => ({ ...r, id: String(r.id), detail_name: r.detail_name }));
 }
