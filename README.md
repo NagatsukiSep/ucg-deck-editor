@@ -20,6 +20,17 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## デッキ用 MCP
+
+MCP クライアントに Streamable HTTP の接続先 `http://localhost:3000/api/mcp` を登録します。デプロイ先で使う場合は、そのサイトの `/api/mcp` を指定します。デッキの読み書きには、Web 版と同じ TiDB 接続設定を使います。
+
+| ツール | 入力 | 戻り値 |
+| --- | --- | --- |
+| `get_deck` | `deck_code` に共有デッキコードを指定 | 言語版、カード名、カード番号、絵柄ID、枚数、共有URL。旧データでカード番号がない場合は `null` |
+| `create_deck` | `edition`（`ja`、`en`、`ko`。省略時は `ja`）と `cards` を指定 | 作成したデッキコードと共有URL |
+
+`cards` の各要素は `{"code":"カード番号","count":4}` または `{"id":"絵柄ID","count":4}` です。カード番号を指定すると、その言語版で絵柄IDが最小の絵柄を選びます。絵柄を指定したい場合は `id` を使います。合計50枚とカードごとの枚数制限を満たすと、共有デッキとして保存します。マイデッキの一覧はブラウザー内に保存されています。
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Browser tests
