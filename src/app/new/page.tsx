@@ -6,11 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ChevronDown, ChevronLeft, ChevronRight, Images, Lock, Search } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { get, post } from "@/utils/request";
+import { loadSavedDeck } from "@/utils/loadSavedDeck";
 import { CardDetail, DeckAnalysis, DeckConversionIssue, DeckDraft, DeckEdition, deckEditions } from "@/types/deckCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ImageWithSkeleton } from "@/components/image-with-skelton";
 import { useAppContext } from "@/context/AppContext";
 import {
@@ -41,7 +42,20 @@ type UltraHeroSearchQuery = {
 const perPage = 20;
 
 export default function Home() {
+  return <Suspense><DeckEditorRoute /></Suspense>;
+}
+
+function DeckEditorRoute() {
+  const sourceCode = useSearchParams()?.get("from") ?? "";
+  return <DeckEditor key={sourceCode} sourceCode={sourceCode} />;
+}
+
+function DeckEditor({ sourceCode }: { sourceCode: string }) {
   const { draft, setDraft } = useAppContext();
+  const [sourceStatus, setSourceStatus] = useState<"loading" | "ready" | "missing" | "legacy" | "error">(
+    sourceCode ? "loading" : "ready",
+  );
+  const [sourceAttempt, setSourceAttempt] = useState(0);
   const [edition, setEdition] = useState<DeckEdition>(draft?.edition ?? "ja");
   const [setupOpen, setSetupOpen] = useState(false);
   const [importingOfficial, setImportingOfficial] = useState(false);
@@ -163,10 +177,29 @@ export default function Home() {
   }, [changeEdition]);
 
   useEffect(() => {
-    if (!draft) return;
+    if (!draft || sourceCode) return;
     loadDraft(draft);
     setDraft(null);
-  }, [draft, loadDraft, setDraft]);
+  }, [draft, loadDraft, setDraft, sourceCode]);
+
+  useEffect(() => {
+    if (!sourceCode) return;
+    const controller = new AbortController();
+    void loadSavedDeck(sourceCode, controller.signal).then(saved => {
+      if (controller.signal.aborted) return;
+      if (!saved) {
+        setSourceStatus("missing");
+      } else if (saved.version !== 2) {
+        setSourceStatus("legacy");
+      } else {
+        loadDraft(saved);
+        setSourceStatus("ready");
+      }
+    }).catch(() => {
+      if (!controller.signal.aborted) setSourceStatus("error");
+    });
+    return () => controller.abort();
+  }, [sourceCode, sourceAttempt, loadDraft]);
 
   const runSearch = async (page = 0, grouped = groupSameCards, snapshot?: string) => {
     const requestId = ++searchRequest.current;
@@ -246,6 +279,26 @@ export default function Home() {
       savingRef.current = false; setSaving(false);
     }
   };
+
+  if (sourceStatus !== "ready") {
+    return (
+      <div className="container mx-auto p-4">
+        <h1 className="mb-4 text-2xl font-bold">{t("new.title")}</h1>
+        {sourceStatus === "loading" && <p role="status">{t("deck.load.loading")}</p>}
+        {sourceStatus === "missing" && <p role="alert">{t("deck.notFound")}</p>}
+        {sourceStatus === "legacy" && <p role="alert">{t("deck.legacyNotice")}</p>}
+        {sourceStatus === "error" && (
+          <div role="alert">
+            <p>{t("deck.load.failed")}</p>
+            <Button type="button" onClick={() => {
+              setSourceStatus("loading");
+              setSourceAttempt(attempt => attempt + 1);
+            }}>{t("common.retry")}</Button>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto p-4 pt-6 md:pt-4">

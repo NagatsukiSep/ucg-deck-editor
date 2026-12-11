@@ -33,6 +33,10 @@ MCP クライアントに Streamable HTTP の接続先 `http://localhost:3000/ap
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Browser tests
+
+For browser tests, install Chromium with `yarn playwright install chromium`, then run `yarn test:e2e`. Playwright starts a local development server and uses fixture data for the deck APIs.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

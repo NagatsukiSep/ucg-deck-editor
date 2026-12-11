@@ -17,7 +17,7 @@ import { useAppContext } from "@/context/AppContext";
 import { CardDetail, DeckAnalysis, DeckDraft, DeckEdition, deckEditions } from "@/types/deckCard";
 import { analyzeDeck } from "@/utils/analyzeDeck";
 import { saveDeckCode } from "@/utils/myDecks";
-import { get } from "@/utils/request";
+import { loadSavedDeck } from "@/utils/loadSavedDeck";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, use, useRef, useCallback } from "react";
 import { translations, TranslationKey } from "@/i18n";
@@ -84,37 +84,15 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
     setLoadingDetails(true);
     setLoadError(""); setIs404(false);
     try {
-      const data = await get<{ deck_cards: string; card_data_version: number; edition: DeckEdition }>(
-        `/deck?deck_code=${deckCode}`
-      );
-      if (data.length === 0) {
+      const saved = await loadSavedDeck(deckCode);
+      if (!saved) {
         setIs404(true);
         return;
       }
-
-      const version = data[0].card_data_version || 1;
-      const sourceEdition = data[0].edition ?? "ja";
-      setCardVersion(version);
-      setEdition(sourceEdition);
-      // deck_cards をパースして ID一覧と count マップ作成
-      const parsed: { id: string; count: number }[] = JSON.parse(
-        data[0].deck_cards
-      );
-      const idToCount = new Map(parsed.map((card) => [String(card.id), card.count]));
-      const cardIds = [...idToCount.keys()];
-      const cardDetails = await get<CardDetail>(
-        `/card_detail?ids=${cardIds.join(",")}&version=${version}&edition=${sourceEdition}`
-      );
-      if (version === 2 && cardDetails.length !== cardIds.length) throw new Error("Missing deck cards");
-      const byId = new Map(cardDetails.map(c => [String(c.id), c]));
-      const enrichedCards: CardDetail[] = cardIds.flatMap(id => byId.has(String(id)) ? [byId.get(String(id))!] : []).map((card) => ({
-        ...card,
-        count: idToCount.get(String(card.id)) ?? 0,
-      }));
-
-      // state に保存
-      setDeckCards(enrichedCards);
-      generateCollage(enrichedCards);
+      setCardVersion(saved.version);
+      setEdition(saved.edition);
+      setDeckCards(saved.cards);
+      generateCollage(saved.cards);
     } catch (error) {
       console.error("Failed to load deck:", error);
       setLoadError(t("deck.load.failed"));
@@ -279,8 +257,7 @@ export default function Home(props: { params: Promise<{ deckCode: string }> }) {
                   disabled={cardVersion !== 2}
                   onClick={() => {
                     if (cardVersion !== 2) return;
-                    setDraft({edition, cards: deckCards});
-                    router.push("/new");
+                    router.push(`/new?from=${encodeURIComponent(deckCode)}`);
                   }}
                   className="w-full"
                 >
