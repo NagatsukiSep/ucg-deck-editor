@@ -1,3 +1,5 @@
+# ucg-deck-editor
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -34,4 +36,24 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# ucg-deck-editor
+
+## コントリビュート
+
+バグ修正や機能改善、翻訳、ドキュメントの Pull Request を歓迎します。
+
+1. このリポジトリを fork し、自分の fork を clone します。
+2. 作業ブランチで変更します。Node.js 22 で依存関係をインストールし、テストを実行できます。
+
+   ```bash
+   corepack yarn install --frozen-lockfile
+   node --test tests/*.test.cjs
+   ```
+
+3. 作業ブランチを自分の fork に push し、このリポジトリの `main` 宛てに Pull Request を作成します。変更の目的と確認方法を書いてください。
+
+Pull Request では GitHub Actions の `Existing tests` チェックが実行されます。
+
+## ライセンス
+
+このプロジェクトの自作コードは [MIT License](./LICENSE) で公開しています。
+カード画像、公式カードデータ、第三者のロゴ・商標などの第三者コンテンツは、この MIT ライセンスの適用範囲外です。それぞれの権利は各権利者に帰属します。
